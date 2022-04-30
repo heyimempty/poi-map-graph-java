@@ -4,10 +4,7 @@ import java.util.List;
 
 public class Vehicle {
 
-  public VehicleTypes type;
-
-  public double weight;
-
-      public List<VehicleTypes> vehicleTypes;
+  private VehicleTypes type;
+  private double weight;
 
 }

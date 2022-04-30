@@ -1,20 +1,51 @@
 package ProjetoLP2AED2;
 
-import java.util.List;
-import String;
+
+import edu.princeton.cs.algs4.ST;
+
+import java.util.Date;
+import java.util.ArrayList;
+
 
 public class Node {
 
-  public Point point;
+  private Point point;
+  private Date timestamp;
+  private String user;
+  private int id;
+  private final ArrayList<Tag> Tags = new ArrayList<>();
 
-  public Tag tag;
 
-  public Date timestamp;
 
-  public String user;
+  public Point getPoint() {
+    return point;
+  }
 
-  public int id;
+  public void setPoint(Point point) {
+    this.point = point;
+  }
 
-    public List<Ways> ways;
+  public Date getTimestamp() {
+    return timestamp;
+  }
 
+  public void setTimestamp(Date timestamp) {
+    this.timestamp = timestamp;
+  }
+
+  public String getUser() {
+    return user;
+  }
+
+  public void setUser(String user) {
+    this.user = user;
+  }
+
+  public int getId() {
+    return id;
+  }
+
+  public void setId(int id) {
+    this.id = id;
+  }
 }

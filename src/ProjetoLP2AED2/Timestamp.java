@@ -1,10 +1,9 @@
 package ProjetoLP2AED2;
 
-import java.util.List;
+import java.sql.Time;
 
 public class Timestamp {
 
-  public int hour;
 
   public int minute;
 
@@ -12,6 +11,5 @@ public class Timestamp {
 
   public Date date;
 
-    public List<RedBlackBST> redBlackBST;
 
 }

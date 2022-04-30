@@ -6,10 +6,6 @@ public class POI extends Node {
 
   public POITypes name;
 
-    /**
-    * 
-    *
-   */
   public List<POITypes> pOITypes;
 
 }
