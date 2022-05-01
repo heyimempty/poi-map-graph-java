@@ -1,28 +1,25 @@
 package ProjetoLP2AED2;
 
+import edu.princeton.cs.algs4.ST;
+
+import java.util.ArrayList;
+
+
 public class Tag {
 
-    private String key;
-    private String value;
+    private ST<String, ArrayList<String>> Tags = new ST<>();
 
-    public String getKey() {
-        return key;
+
+    public ST<String, ArrayList<String>> getTags() {
+        return Tags;
     }
 
-    public void setKey(String key) {
-        this.key = key;
+    public void setTags(ST<String, ArrayList<String>> tags) {
+        Tags = tags;
     }
 
-    public String getValue() {
-        return value;
+    public Tag() {
     }
 
-    public void setValue(String value) {
-        this.value = value;
-    }
 
-    public Tag(String key, String value) {
-        this.key = key;
-        this.value = value;
-    }
 }

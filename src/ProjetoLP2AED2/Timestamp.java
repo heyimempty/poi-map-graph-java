@@ -1,6 +1,6 @@
 package ProjetoLP2AED2;
 
-import java.sql.Time;
+import edu.princeton.cs.algs4.Date;
 
 public class Timestamp {
 

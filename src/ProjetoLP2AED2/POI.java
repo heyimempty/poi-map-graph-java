@@ -1,11 +1,25 @@
 package ProjetoLP2AED2;
 
-import java.util.List;
+
+import edu.princeton.cs.algs4.Date;
 
 public class POI extends Node {
 
   public POITypes name;
 
-  public List<POITypes> pOITypes;
 
+  public POI(Point point, Date date, String user, int id, POITypes name) {
+    super(point, date, user, id);
+    this.name = name;
+  }
+
+
+
+  public POITypes getName() {
+    return name;
+  }
+
+  public void setName(POITypes name) {
+    this.name = name;
+  }
 }

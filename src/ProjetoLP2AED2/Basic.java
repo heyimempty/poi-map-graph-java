@@ -1,7 +1,8 @@
 package ProjetoLP2AED2;
-import java.util.Date;
 
-public class Basic extends User {
+import edu.princeton.cs.algs4.Date;
+
+public class Basic extends AppUser {
 
 
   public Basic(String name, Date birthdate, Logs logs, VehicleTypes vehicle) {

@@ -1,21 +1,30 @@
 package ProjetoLP2AED2;
 
 
-import edu.princeton.cs.algs4.ST;
 
-import java.util.Date;
+import edu.princeton.cs.algs4.Date;
+
 import java.util.ArrayList;
 
 
 public class Node {
 
   private Point point;
-  private Date timestamp;
-  private String user;
+  private Date date;
+  private ArrayList<User> Users;
   private int id;
   private final ArrayList<Tag> Tags = new ArrayList<>();
 
 
+
+
+  public Date getDate() {
+    return date;
+  }
+
+  public void setDate(Date date) {
+    this.date = date;
+  }
 
   public Point getPoint() {
     return point;
@@ -26,11 +35,11 @@ public class Node {
   }
 
   public Date getTimestamp() {
-    return timestamp;
+    return date;
   }
 
   public void setTimestamp(Date timestamp) {
-    this.timestamp = timestamp;
+    this.date = timestamp;
   }
 
   public String getUser() {

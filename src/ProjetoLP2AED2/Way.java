@@ -1,7 +1,9 @@
 package ProjetoLP2AED2;
 
 
-public abstract class Way /*extends DirectedEdge*/ {
+import edu.princeton.cs.algs4.DirectedEdge;
+
+public abstract class Way extends DirectedEdge {
 
   private Timestamp time;
   private String user;
@@ -13,14 +15,16 @@ public abstract class Way /*extends DirectedEdge*/ {
 
 
 
-  public Way(int id, Node nodeOrg, Node nodeDest, int weight) {
+  public Way(int v, int w, double weight, Timestamp time, String user, int id, Node nodeOrg, Node nodeDest, int weight1, Tag tag) {
+    super(v, w, weight);
+    this.time = time;
+    this.user = user;
     this.id = id;
     this.nodeOrg = nodeOrg;
     this.nodeDest = nodeDest;
-    this.weight = weight;
+    this.weight = weight1;
+    this.tag = tag;
   }
-
-
 
   public Node getNodeOrg() {
     return nodeOrg;
