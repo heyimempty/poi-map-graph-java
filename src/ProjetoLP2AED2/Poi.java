@@ -3,18 +3,19 @@ package ProjetoLP2AED2;
 
 import edu.princeton.cs.algs4.Date;
 
-public class POI extends Node {
+public class Poi extends Node {
 
   public POITypes name;
 
+  //Constructor
 
-  public POI(Point point, Date date, String user, int id, POITypes name) {
-    super(point, date, user, id);
+
+  public Poi(Point point, Date date, Integer id, Tag tag, POITypes name) {
+    super(point, date, id, tag);
     this.name = name;
   }
 
-
-
+  //Getter and Setter
   public POITypes getName() {
     return name;
   }

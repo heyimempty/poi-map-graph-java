@@ -10,14 +10,23 @@ public class User {
   private Date birthdate;
   private Logs logs;
   private VehicleTypes vehicle;
+  private Integer id;
 
 
-
-  public User(String name, Date birthdate, Logs logs, VehicleTypes vehicle) {
+  public User(String name, Date birthdate, Logs logs, VehicleTypes vehicle, Integer id) {
     this.name = name;
     this.birthdate = birthdate;
     this.logs = logs;
     this.vehicle = vehicle;
+    this.id = id;
+  }
+
+  public Integer getId() {
+    return id;
+  }
+
+  public void setId(Integer id) {
+    this.id = id;
   }
 
   public String getName() {
@@ -52,4 +61,14 @@ public class User {
     this.vehicle = vehicle;
   }
 
+  @Override
+  public String toString() {
+    return "User{" +
+            "name='" + name + '\'' +
+            ", birthdate=" + birthdate +
+            ", logs=" + logs +
+            ", vehicle=" + vehicle +
+            ", id=" + id +
+            '}';
+  }
 }

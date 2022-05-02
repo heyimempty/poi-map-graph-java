@@ -2,6 +2,7 @@ package ProjetoLP2AED2;
 
 
 import edu.princeton.cs.algs4.DirectedEdge;
+import edu.princeton.cs.algs4.ST;
 
 public abstract class Way extends DirectedEdge {
 
@@ -10,20 +11,27 @@ public abstract class Way extends DirectedEdge {
   private int id;
   private Node nodeOrg;
   private Node nodeDest;
-  private int weight;
-  private Tag tag;
+  private double weight;
+  private final ST<Integer,Tag> Tags = new ST<>();
 
 
-
-  public Way(int v, int w, double weight, Timestamp time, String user, int id, Node nodeOrg, Node nodeDest, int weight1, Tag tag) {
-    super(v, w, weight);
+  public Way(Timestamp time, String user, int id, Node nodeOrg, Node nodeDest, double weight) {
+    super(nodeOrg.getId(), nodeDest.getId(), weight);
     this.time = time;
     this.user = user;
     this.id = id;
     this.nodeOrg = nodeOrg;
     this.nodeDest = nodeDest;
-    this.weight = weight1;
-    this.tag = tag;
+    this.weight = weight;
+  }
+
+
+
+
+
+
+  public ST<Integer, Tag> getTags() {
+    return Tags;
   }
 
   public Node getNodeOrg() {
@@ -42,7 +50,7 @@ public abstract class Way extends DirectedEdge {
     this.nodeDest = nodeDest;
   }
 
-  public int getWeight() {
+  public double getWeight() {
     return weight;
   }
 
@@ -50,13 +58,6 @@ public abstract class Way extends DirectedEdge {
     this.weight = weight;
   }
 
-  public Tag getTag() {
-    return tag;
-  }
-
-  public void setTag(Tag tag) {
-    this.tag = tag;
-  }
 
   public String getUser() {
     return user;
