@@ -1,85 +1,92 @@
 package ProjetoLP2AED2;
 
-
-import edu.princeton.cs.algs4.DirectedEdge;
-import edu.princeton.cs.algs4.ST;
+import edu.princeton.cs.algs4.*;
+import java.util.ArrayList;
 
 public abstract class Way extends DirectedEdge {
 
-  private Timestamp time;
-  private String user;
-  private int id;
-  private Node nodeOrg;
-  private Node nodeDest;
-  private double weight;
-  private final ST<Integer,Tag> Tags = new ST<>();
+    private int id;
+    private Node nodeOrg;
+    private Node nodeDest;
+    private double weight;
+    private final ST<String, ArrayList<String>> tags = new ST<>();
+    private final RedBlackBST<Integer, Date> visitHistory = new RedBlackBST<>();
 
 
-  public Way(Timestamp time, String user, int id, Node nodeOrg, Node nodeDest, double weight) {
-    super(nodeOrg.getId(), nodeDest.getId(), weight);
-    this.time = time;
-    this.user = user;
-    this.id = id;
-    this.nodeOrg = nodeOrg;
-    this.nodeDest = nodeDest;
-    this.weight = weight;
-  }
+    //Constructor
+    public Way(int id, Node nodeOrg, Node nodeDest, double weight) {
+        super(nodeOrg.getId(), nodeDest.getId(), weight);
+        this.id = id;
+        this.nodeOrg = nodeOrg;
+        this.nodeDest = nodeDest;
+        this.weight = weight;
+    }
+
+    //Add
+    public void addTag(Tag tag) {
+        if (this.tags.get(tag.getKey()) == null) {
+            this.tags.put(tag.getKey(), new ArrayList<>());
+        }
+        this.tags.get(tag.getKey()).add(tag.getValue());
+    }
+
+    public void addVisit(Date date, User user) {
+        visitHistory.put(user.getId(), date);
+    }
 
 
+    //Remove
+    public void removeTag(Tag tag) {
+        this.tags.get(tag.getKey()).remove(tag.getValue());
+        if (tags.get(tag.getKey()).size() == 0) {
+            tags.delete(tag.getKey());
+        }
+    }
+
+    public void removeVisit(User user) {
+        this.visitHistory.delete(user.getId());
+    }
 
 
+    //Getters and Setters
+    public int getId() {
+        return id;
+    }
 
+    public void setId(int id) {
+        this.id = id;
+    }
 
-  public ST<Integer, Tag> getTags() {
-    return Tags;
-  }
+    public Node getNodeOrg() {
+        return nodeOrg;
+    }
 
-  public Node getNodeOrg() {
-    return nodeOrg;
-  }
+    public void setNodeOrg(Node nodeOrg) {
+        this.nodeOrg = nodeOrg;
+    }
 
-  public void setNodeOrg(Node nodeOrg) {
-    this.nodeOrg = nodeOrg;
-  }
+    public Node getNodeDest() {
+        return nodeDest;
+    }
 
-  public Node getNodeDest() {
-    return nodeDest;
-  }
+    public void setNodeDest(Node nodeDest) {
+        this.nodeDest = nodeDest;
+    }
 
-  public void setNodeDest(Node nodeDest) {
-    this.nodeDest = nodeDest;
-  }
+    public double getWeight() {
+        return weight;
+    }
 
-  public double getWeight() {
-    return weight;
-  }
+    public void setWeight(double weight) {
+        this.weight = weight;
+    }
 
-  public void setWeight(int weight) {
-    this.weight = weight;
-  }
+    public ST<String, ArrayList<String>> getTags() {
+        return tags;
+    }
 
+    public RedBlackBST<Integer, Date> getVisitHistory() {
+        return visitHistory;
+    }
 
-  public String getUser() {
-    return user;
-  }
-
-  public void setUser(String user) {
-    this.user = user;
-  }
-
-  public int getId() {
-    return id;
-  }
-
-  public void setId(int id) {
-    this.id = id;
-  }
-
-  public Timestamp getTime() {
-    return time;
-  }
-
-  public void setTime(Timestamp time) {
-    this.time = time;
-  }
 }

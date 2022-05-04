@@ -6,11 +6,13 @@ public class Tag {
     private String key;
     private String value;
 
+    //Constructor
     public Tag(String key, String value) {
         this.key = key;
         this.value = value;
     }
 
+    //Getters and Setters
     public String getKey() {
         return key;
     }

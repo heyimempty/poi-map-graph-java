@@ -1,50 +1,80 @@
 package ProjetoLP2AED2;
-
-
-
-import edu.princeton.cs.algs4.Date;
-import edu.princeton.cs.algs4.ST;
-
+import edu.princeton.cs.algs4.*;
+import java.util.ArrayList;
 
 public class Node {
 
-  private Point point;
-  private Date date;
-  private Integer id;
-  private final ST<Integer, Tag> Tags = new ST<>();
+    private Point point;
+    private Integer id;
+    private final RedBlackBST<Integer, Date> nodeVisitHistory = new RedBlackBST<>();
+    private final LinearProbingHashST<String, ArrayList<String>> tags = new LinearProbingHashST<>();
 
-  public Node(Point point, Date date, Integer id, Tag tag) {
-    this.point = point;
-    this.date = date;
-    this.id = id;
-    this.Tags.put(this.Tags.size(),tag);
-  }
+    //Constructor
+    public Node(Point point, Integer id) {
+        this.point = point;
+        this.id = id;
+    }
 
-  public Point getPoint() {
-    return point;
-  }
+    //Add
+    public void addTag(Tag tag) {
+        if (this.tags.get(tag.getKey()) == null) {
+            this.tags.put(tag.getKey(), new ArrayList<>());
+        }
+        this.tags.get(tag.getKey()).add(tag.getValue());
+    }
 
-  public void setPoint(Point point) {
-    this.point = point;
-  }
+    public void addVisit(Date date, User user) {
+        nodeVisitHistory.put(user.getId(), date);
+    }
 
-  public Date getDate() {
-    return date;
-  }
 
-  public void setDate(Date date) {
-    this.date = date;
-  }
+    //Remove
+    public void removeTag(Tag tag) {
+        this.tags.get(tag.getKey()).remove(tag.getValue());
+        if (tags.get(tag.getKey()).size() == 0) {
+            tags.delete(tag.getKey());
+        }
+    }
 
-  public Integer getId() {
-    return id;
-  }
+    public void removeVisit(User user) {
+        this.nodeVisitHistory.delete(user.getId());
+    }
 
-  public void setId(Integer id) {
-    this.id = id;
-  }
 
-  public ST<Integer, Tag> getTags() {
-    return Tags;
-  }
+    //Getters and Setters
+    public Point getPoint() {
+        return point;
+    }
+
+    public void setPoint(Point point) {
+        this.point = point;
+    }
+
+    public Integer getId() {
+        return id;
+    }
+
+    public void setId(Integer id) {
+        this.id = id;
+    }
+
+    public RedBlackBST<Integer, Date> getVisitHistory() {
+        return nodeVisitHistory;
+    }
+
+    public LinearProbingHashST<String, ArrayList<String>> getTags() {
+        return tags;
+    }
+
+    //ToString
+    @Override
+    public String toString() {
+        return "Node{" +
+                "point=" + point +
+                ", id=" + id +
+                ", dates=" + nodeVisitHistory.size() +
+                ", tags=" + tags +
+                '}';
+    }
+
 }

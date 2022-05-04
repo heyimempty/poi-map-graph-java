@@ -1,7 +1,7 @@
 package ProjetoLP2AED2;
 
-import edu.princeton.cs.algs4.EdgeWeightedDigraph;
-import edu.princeton.cs.algs4.In;
+import edu.princeton.cs.algs4.*;
+
 
 public class Map extends EdgeWeightedDigraph {
     public Map(int V) {

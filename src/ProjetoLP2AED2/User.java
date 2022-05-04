@@ -1,19 +1,17 @@
 package ProjetoLP2AED2;
-
-
 import edu.princeton.cs.algs4.Date;
 
-
-public class User {
+public class  User {
 
   private String name;
   private Date birthdate;
   private Logs logs;
-  private VehicleTypes vehicle;
+  private Vehicle vehicle;
   private Integer id;
 
 
-  public User(String name, Date birthdate, Logs logs, VehicleTypes vehicle, Integer id) {
+  //Constructor
+  public User(String name, Date birthdate, Logs logs, Vehicle vehicle, Integer id) {
     this.name = name;
     this.birthdate = birthdate;
     this.logs = logs;
@@ -21,6 +19,7 @@ public class User {
     this.id = id;
   }
 
+  //Getters and Setters
   public Integer getId() {
     return id;
   }
@@ -53,14 +52,15 @@ public class User {
     this.logs = logs;
   }
 
-  public VehicleTypes getVehicle() {
+  public Vehicle getVehicle() {
     return vehicle;
   }
 
-  public void setVehicle(VehicleTypes vehicle) {
+  public void setVehicle(Vehicle vehicle) {
     this.vehicle = vehicle;
   }
 
+  //ToString
   @Override
   public String toString() {
     return "User{" +

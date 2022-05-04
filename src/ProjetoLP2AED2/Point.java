@@ -5,12 +5,13 @@ public class Point {
   private float latitude;
   private float longitude;
 
+  //Constructor
   public Point(float latitude, float longitude) {
     this.latitude = latitude;
     this.longitude = longitude;
   }
 
-
+  //Getters and Setters
   public float getLatitude() {
     return latitude;
   }
@@ -25,5 +26,13 @@ public class Point {
 
   public void setLongitude(float longitude) {
     this.longitude = longitude;
+  }
+
+  @Override
+  public String toString() {
+    return "Point{" +
+            "latitude=" + latitude +
+            ", longitude=" + longitude +
+            '}';
   }
 }
