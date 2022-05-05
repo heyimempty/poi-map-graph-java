@@ -69,7 +69,7 @@ public class Node {
     //ToString
     @Override
     public String toString() {
-        return "Node{" +
+        return "Node={" +
                 "point=" + point +
                 ", id=" + id +
                 ", dates=" + nodeVisitHistory.size() +

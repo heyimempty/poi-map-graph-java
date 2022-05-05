@@ -1,7 +1,7 @@
 package ProjetoLP2AED2;
 import edu.princeton.cs.algs4.Date;
 
-public class  User {
+public class User {
 
   private String name;
   private Date birthdate;

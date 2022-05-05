@@ -6,12 +6,12 @@ import java.util.ArrayList;
 
 
 public class Database {
-    private final BST<Integer, Point> listPoints = new BST<>();
-    private final RedBlackBST<Integer, Date> listTimestamps = new RedBlackBST<>();
-    private final ST<Integer, Node> listNodes = new ST<>();
-    private final ST<Integer, Poi> listPois = new ST<>();
-    private final ST<Integer, Way> listWays = new ST<>();
-    private final RedBlackBST<Integer, User> listUsers = new RedBlackBST<>();
+    private final LinearProbingHashST<Integer, Point> listPoints = new LinearProbingHashST<>();
+    private final RedBlackBST<Date, Integer> listTimestamps = new RedBlackBST<>();
+    private final LinearProbingHashST<Integer, Node> listNodes = new LinearProbingHashST<>();
+    private final LinearProbingHashST<Integer, Poi> listPois = new LinearProbingHashST<>();
+    private final LinearProbingHashST<Integer, Way> listWays = new LinearProbingHashST<>();
+    private final LinearProbingHashST<Integer, User> listUsers = new LinearProbingHashST<>();
     private final LinearProbingHashST<String, ArrayList<String>> supportedTagsByNodes = new LinearProbingHashST<>();
     private final LinearProbingHashST<String, ArrayList<String>> supportedTagsByWays = new LinearProbingHashST<>();
 
@@ -26,7 +26,7 @@ public class Database {
     public ArrayList<Poi> getVisitedPoiByUser(User user, Date start, Date finish) {
         ArrayList<Poi> VisitedPoiByUser = new ArrayList<>();
         for (Integer poiID : listPois.keys()) {
-            if (listPois.get(poiID).getVisitHistory().contains(user.getId()) && start.isBefore(listPois.get(poiID).getVisitHistory().get(user.getId())) && finish.isAfter(listPois.get(poiID).getVisitHistory().get(user.getId()))) {
+            if (listPois.get(poiID).getVisitHistory().contains(user.getId()) && (start.isBefore(listPois.get(poiID).getVisitHistory().get(user.getId())) || finish.isAfter(listPois.get(poiID).getVisitHistory().get(user.getId())))) {
                 VisitedPoiByUser.add(listPois.get(poiID));
             }
         }
@@ -36,7 +36,9 @@ public class Database {
     public ArrayList<Poi> getNonVisitedPoiByUser(User user, Date start, Date finish) {
         ArrayList<Poi> NonVisitedPoiByUser = new ArrayList<>();
         for (Integer poiID : listPois.keys()) {
-            if (!listPois.get(poiID).getVisitHistory().contains(user.getId()) && start.isBefore(listPois.get(poiID).getVisitHistory().get(user.getId())) && finish.isAfter(listPois.get(poiID).getVisitHistory().get(user.getId()))) {
+            if (!listPois.get(poiID).getVisitHistory().contains(user.getId())) {
+                NonVisitedPoiByUser.add(listPois.get(poiID));
+            } else if (listPois.get(poiID).getVisitHistory().contains(user.getId()) && (start.isAfter(listPois.get(poiID).getVisitHistory().get(user.getId())) || finish.isBefore(listPois.get(poiID).getVisitHistory().get(user.getId())))) {
                 NonVisitedPoiByUser.add(listPois.get(poiID));
             }
         }
@@ -46,7 +48,7 @@ public class Database {
     public ArrayList<User> getUsersThatVisitedPoi(Poi poi, Date start, Date finish) {
         ArrayList<User> UsersThatVisitedPoi = new ArrayList<>();
         for (Integer userID : poi.getVisitHistory().keys()) {
-            if (start.isBefore(poi.getVisitHistory().get(userID)) && finish.isAfter(poi.getVisitHistory().get(userID))) {
+            if (start.isBefore(poi.getVisitHistory().get(userID)) || finish.isAfter(poi.getVisitHistory().get(userID))) {
                 UsersThatVisitedPoi.add(listUsers.get(userID));
             }
         }
@@ -58,11 +60,11 @@ public class Database {
         for (Integer poiID : listPois.keys()) {
             if (listPois.get(poiID).getVisitHistory().size() == 0) {
                 NonVisitedPois.add(listPois.get(poiID));
-                break;
-            }
-            for (Integer userId : listPois.get(poiID).getVisitHistory().keys()) {
-                if (start.isAfter(listPois.get(poiID).getVisitHistory().get(userId)) && finish.isBefore(listPois.get(poiID).getVisitHistory().get(userId))) {
-                    NonVisitedPois.add(listPois.get(poiID));
+            } else {
+                for (Integer userId : listPois.get(poiID).getVisitHistory().keys()) {
+                    if (start.isAfter(listPois.get(poiID).getVisitHistory().get(userId)) || finish.isBefore(listPois.get(poiID).getVisitHistory().get(userId))) {
+                        NonVisitedPois.add(listPois.get(poiID));
+                    }
                 }
             }
         }
@@ -85,7 +87,6 @@ public class Database {
                     keyaux = userID;
                 }
             }
-            System.out.println(listUsers.get(keyaux).getName());
             Top5Users.add(listUsers.get(keyaux));
             UserVisits.delete(keyaux);
         }
@@ -113,7 +114,6 @@ public class Database {
                     keyaux = poiID;
                 }
             }
-            System.out.println(listPois.get(keyaux).getId());
             Top5Poi.add(listPois.get(keyaux));
             PoiVisits.delete(keyaux);
         }
@@ -147,8 +147,8 @@ public class Database {
         this.listPoints.put(this.listPoints.size(), point);
     }
 
-    public void addTimestamp(Integer key, Date date) {
-        this.listTimestamps.put(key, date);
+    public void addTimestamp(Integer value, Date date) {
+        this.listTimestamps.put(date, value);
     }
 
     public void addNode(Integer id, Node node) {
@@ -182,27 +182,27 @@ public class Database {
     }
 
     //Getters and Setters
-    public BST<Integer, Point> getListPoints() {
+    public LinearProbingHashST<Integer, Point> getListPoints() {
         return listPoints;
     }
 
-    public RedBlackBST<Integer, Date> getListTimestamps() {
+    public RedBlackBST<Date, Integer> getListTimestamps() {
         return listTimestamps;
     }
 
-    public ST<Integer, Node> getListNodes() {
+    public LinearProbingHashST<Integer, Node> getListNodes() {
         return listNodes;
     }
 
-    public ST<Integer, Poi> getListPois() {
+    public LinearProbingHashST<Integer, Poi> getListPois() {
         return listPois;
     }
 
-    public ST<Integer, Way> getListWays() {
+    public LinearProbingHashST<Integer, Way> getListWays() {
         return listWays;
     }
 
-    public RedBlackBST<Integer, User> getListUsers() {
+    public LinearProbingHashST<Integer, User> getListUsers() {
         return listUsers;
     }
 
@@ -220,8 +220,8 @@ public class Database {
         this.listPoints.delete(id);
     }
 
-    public void removeTimestamp(Integer id) {
-        this.listTimestamps.delete(id);
+    public void removeTimestamp(Date date) {
+        this.listTimestamps.delete(date);
     }
 
     public void removeNode(Integer id) {
@@ -268,38 +268,47 @@ public class Database {
 
     public void printListPoints() {
         for (Integer key : listPoints.keys()) {
-            System.out.println(listPoints.get(key));
+            System.out.println(listPoints.get(key).toString());
         }
     }
 
     public void printListTimestamps() {
-        for (Integer key : listTimestamps.keys()) {
-            System.out.println(listTimestamps.get(key));
+        for (Date key : listTimestamps.keys()) {
+            System.out.println(listTimestamps.get(key).toString());
         }
     }
 
     public void printListNodes() {
         for (Integer key : listNodes.keys()) {
-            System.out.println(listNodes.get(key));
+            System.out.println(listNodes.get(key).toString());
         }
     }
 
     public void printListPois() {
         for (Integer key : listPois.keys()) {
-            System.out.println(listPois.get(key));
+            System.out.println(listPois.get(key).toString());
         }
     }
 
     public void printListWays() {
         for (Integer key : listWays.keys()) {
-            System.out.println(listWays.get(key));
+            System.out.println(listWays.get(key).toString());
         }
     }
 
     public void printListUsers() {
         for (Integer key : listUsers.keys()) {
-            System.out.println(listUsers.get(key));
+            System.out.println(listUsers.get(key).toString());
         }
+    }
+
+    public void now() {
+        System.out.println("Printing current status");
+        printListUsers();
+        printListNodes();
+        printListPois();
+        printListWays();
+        printListTimestamps();
     }
 
 }

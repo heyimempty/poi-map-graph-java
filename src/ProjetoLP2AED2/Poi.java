@@ -19,4 +19,16 @@ public class Poi extends Node {
   public void setName(POITypes name) {
     this.name = name;
   }
+
+  //Print methods
+  @Override
+  public String toString() {
+    return "Poi={" +
+            "name=" + name +
+            ", point=" + getPoint() +
+            ", id=" + getId() +
+            ", dates=" + getVisitHistory().size() +
+            ", tags=" + getTags() +
+            '}';
+  }
 }

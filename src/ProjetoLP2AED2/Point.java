@@ -4,7 +4,7 @@ public class Point {
 
   private float latitude;
   private float longitude;
-
+  private Integer id;
   //Constructor
   public Point(float latitude, float longitude) {
     this.latitude = latitude;

@@ -89,4 +89,16 @@ public abstract class Way extends DirectedEdge {
         return visitHistory;
     }
 
+
+    @Override
+    public String toString() {
+        return "Way{" +
+                "id=" + id +
+                ", nodeOrg=" + nodeOrg +
+                ", nodeDest=" + nodeDest +
+                ", weight=" + weight +
+                ", tags=" + tags +
+                ", visitHistory=" + visitHistory +
+                '}';
+    }
 }
