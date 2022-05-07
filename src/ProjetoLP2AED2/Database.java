@@ -4,7 +4,9 @@ import edu.princeton.cs.algs4.*;
 
 import java.util.ArrayList;
 
-
+/**
+ * This is the database class which keeps all the data stored in one class
+ */
 public class Database {
     private final LinearProbingHashST<Integer, Point> listPoints = new LinearProbingHashST<>();
     private final RedBlackBST<Date, Integer> listTimestamps = new RedBlackBST<>();
@@ -21,8 +23,16 @@ public class Database {
     }
 
 
+
     //Search Methods
 
+    /**
+     * This class gets the visited points of interest by a user in a given period
+     * @param user user
+     * @param start start of the period
+     * @param finish end of the period
+     * @return ArrayList that contains all the points of interest
+     */
     public ArrayList<Poi> getVisitedPoiByUser(User user, Date start, Date finish) {
         ArrayList<Poi> VisitedPoiByUser = new ArrayList<>();
         for (Integer poiID : listPois.keys()) {
@@ -33,6 +43,13 @@ public class Database {
         return VisitedPoiByUser;
     }
 
+    /**
+     * This class gets the non visited points of interest by a user in a given period
+     * @param user user
+     * @param start start of the period
+     * @param finish end of the period
+     * @return ArrayList that contains all the points of interest
+     */
     public ArrayList<Poi> getNonVisitedPoiByUser(User user, Date start, Date finish) {
         ArrayList<Poi> NonVisitedPoiByUser = new ArrayList<>();
         for (Integer poiID : listPois.keys()) {
@@ -45,6 +62,13 @@ public class Database {
         return NonVisitedPoiByUser;
     }
 
+    /**
+     * This class gets the users that visited a certain point of interest in a given period
+     * @param poi point of interest
+     * @param start start of the period
+     * @param finish end of the period
+     * @return ArrayList that contains all the users
+     */
     public ArrayList<User> getUsersThatVisitedPoi(Poi poi, Date start, Date finish) {
         ArrayList<User> UsersThatVisitedPoi = new ArrayList<>();
         for (Integer userID : poi.getVisitHistory().keys()) {
@@ -55,6 +79,12 @@ public class Database {
         return UsersThatVisitedPoi;
     }
 
+    /**
+     * This class gets the non visited points of interest in a given period
+     * @param start start of the period
+     * @param finish end of the period
+     * @return ArrayList that contains all the points of interest
+     */
     public ArrayList<Poi> getNonVisitedPois(Date start, Date finish) {
         ArrayList<Poi> NonVisitedPois = new ArrayList<>();
         for (Integer poiID : listPois.keys()) {
@@ -71,6 +101,12 @@ public class Database {
         return NonVisitedPois;
     }
 
+    /**
+     * This class gets the Top5 Users that visited the most points of interest in a given period
+     * @param start start of the period
+     * @param finish end of the period
+     * @return ArrayList that contains all the users
+     */
     public ArrayList<User> getTop5Users(Date start, Date finish) {
         ArrayList<User> Top5Users = new ArrayList<>();
         BST<Integer, Integer> UserVisits = new BST<>();
@@ -93,6 +129,12 @@ public class Database {
         return Top5Users;
     }
 
+    /**
+     * This class gets the Top5 points of interest that were most visited
+     * @param start start of the period
+     * @param finish end of the period
+     * @return ArrayList that contains all the points of interest
+     */
     public ArrayList<Poi> getTop5Poi(Date start, Date finish) {
         ArrayList<Poi> Top5Poi = new ArrayList<>();
         BST<Integer, Integer> PoiVisits = new BST<>();
@@ -120,6 +162,11 @@ public class Database {
         return Top5Poi;
     }
 
+    /**
+     * This class gets all the nodes that have a certain tag on them
+     * @param tag tag
+     * @return ArrayList that contains all the nodes
+     */
     public ArrayList<Node> getNodesThatHaveTag(Tag tag) {
         ArrayList<Node> NodesThatHaveTag = new ArrayList<>();
         for (Integer nodeID : listNodes.keys()) {
@@ -130,6 +177,11 @@ public class Database {
         return NodesThatHaveTag;
     }
 
+    /**
+     * This class gets all the nodes that have a certain tag on them
+     * @param tag tag
+     * @return ArrayList that contains all the nodes
+     */
     public ArrayList<Way> getWaysThatHaveTag(Tag tag) {
         ArrayList<Way> WaysThatHaveTag = new ArrayList<>();
         for (Integer wayID : listWays.keys()) {
@@ -143,30 +195,63 @@ public class Database {
 
     //Add to database
 
+    /**
+     * This class adds a point to the list of points
+     * @param point point
+     */
     public void addPoint(Point point) {
         this.listPoints.put(this.listPoints.size(), point);
     }
 
+    /**
+     * This class adds a timestamp to the list of timestamps
+     * @param value key
+     * @param date date
+     */
     public void addTimestamp(Integer value, Date date) {
         this.listTimestamps.put(date, value);
     }
 
+    /**
+     * This class adds a node to the list of node
+     * @param id node id
+     * @param node node
+     */
     public void addNode(Integer id, Node node) {
         this.listNodes.put(id, node);
     }
 
+    /**
+     * This class adds a poi to the list of pois
+     * @param id poi id
+     * @param poi poi
+     */
     public void addPoi(Integer id, Poi poi) {
         this.listPois.put(id, poi);
     }
 
+    /**
+     * This class adds a way to the list of ways
+     * @param id way id
+     * @param way way
+     */
     public void addWay(Integer id, Way way) {
         this.listWays.put(id, way);
     }
 
+    /**
+     * This class adds a user to the list of users
+     * @param id user id
+     * @param user user
+     */
     public void addUser(Integer id, User user) {
         this.listUsers.put(id, user);
     }
 
+    /**
+     * This class adds a tag to the list of supported tags by nodes
+     * @param tag tag
+     */
     public void addSupportedTagByNodes(Tag tag) {
         if (this.supportedTagsByNodes.get(tag.getKey()) == null) {
             this.supportedTagsByNodes.put(tag.getKey(), new ArrayList<>());
@@ -174,11 +259,98 @@ public class Database {
         this.supportedTagsByNodes.get(tag.getKey()).add(tag.getValue());
     }
 
+    /**
+     * This class adds a tag to the list of supported tags by ways
+     * @param tag tag
+     */
     public void addSupportedTagByWay(Tag tag) {
         if (this.supportedTagsByWays.get(tag.getKey()) == null) {
             this.supportedTagsByWays.put(tag.getKey(), new ArrayList<>());
         }
         this.supportedTagsByWays.get(tag.getKey()).add(tag.getValue());
+    }
+
+
+    //Remove from database
+
+    /**
+     * This class removes a point from the list of points
+     * @param id Point id
+     */
+    public void removePoint(Integer id) {
+        this.listPoints.delete(id);
+    }
+
+    /**
+     * This class removes a timestamp from the list of timestamps
+     * @param date date
+     */
+    public void removeTimestamp(Date date) {
+        this.listTimestamps.delete(date);
+    }
+
+    /**
+     * This class removes a node from the list of nodes
+     * @param id node id
+     */
+    public void removeNode(Integer id) {
+        this.listNodes.delete(id);
+    }
+
+    /**
+     * This class removes a poi from the list of pois
+     * @param id poi id
+     */
+    public void removePoi(Integer id) {
+        this.listPois.delete(id);
+    }
+
+    /**
+     * This class removes a way from the list of ways
+     * @param id way id
+     */
+    public void removeWay(Integer id) {
+        this.listWays.delete(id);
+    }
+
+    /**
+     * This class removes a user from the list of users
+     * @param user user
+     */
+    public void removeUser(User user) {
+        listUsers.delete(user.getId());
+        for (Integer key : listNodes.keys()) {
+            if (listNodes.get(key).getVisitHistory().contains(user.getId())) {
+                listNodes.get(key).getVisitHistory().delete(user.getId());
+            }
+        }
+        for (Integer key : listPois.keys()) {
+            if (listPois.get(key).getVisitHistory().contains(user.getId())) {
+                listPois.get(key).getVisitHistory().delete(user.getId());
+            }
+        }
+    }
+
+    /**
+     * This class removes a tag from the supported tags by nodes
+     * @param tag tag
+     */
+    public void removeSupportedTagsByNodes(Tag tag) {
+        this.supportedTagsByNodes.get(tag.getKey()).remove(tag.getValue());
+        if (supportedTagsByNodes.get(tag.getKey()).size() == 0) {
+            supportedTagsByNodes.delete(tag.getKey());
+        }
+    }
+
+    /**
+     * This class removes a tag from the supported tags by ways
+     * @param tag tag
+     */
+    public void removeSupportedTagsByWays(Tag tag) {
+        this.supportedTagsByWays.get(tag.getKey()).remove(tag.getValue());
+        if (supportedTagsByWays.get(tag.getKey()).size() == 0) {
+            supportedTagsByWays.delete(tag.getKey());
+        }
     }
 
     //Getters and Setters
@@ -212,56 +384,6 @@ public class Database {
 
     public LinearProbingHashST<String, ArrayList<String>> getSupportedTagsByWays() {
         return supportedTagsByWays;
-    }
-
-    //Remove from database
-
-    public void removePoint(Integer id) {
-        this.listPoints.delete(id);
-    }
-
-    public void removeTimestamp(Date date) {
-        this.listTimestamps.delete(date);
-    }
-
-    public void removeNode(Integer id) {
-        this.listNodes.delete(id);
-    }
-
-    public void removePoi(Integer id) {
-        this.listPois.delete(id);
-    }
-
-    public void removeWay(Integer id) {
-        this.listWays.delete(id);
-    }
-
-    public void removeUser(User user) {
-        listUsers.delete(user.getId());
-        for (Integer key : listNodes.keys()) {
-            if (listNodes.get(key).getVisitHistory().contains(user.getId())) {
-                listNodes.get(key).getVisitHistory().delete(user.getId());
-            }
-        }
-        for (Integer key : listPois.keys()) {
-            if (listPois.get(key).getVisitHistory().contains(user.getId())) {
-                listPois.get(key).getVisitHistory().delete(user.getId());
-            }
-        }
-    }
-
-    public void removeSupportedTagsByNodes(Tag tag) {
-        this.supportedTagsByNodes.get(tag.getKey()).remove(tag.getValue());
-        if (supportedTagsByNodes.get(tag.getKey()).size() == 0) {
-            supportedTagsByNodes.delete(tag.getKey());
-        }
-    }
-
-    public void removeSupportedTagsByWays(Tag tag) {
-        this.supportedTagsByWays.get(tag.getKey()).remove(tag.getValue());
-        if (supportedTagsByWays.get(tag.getKey()).size() == 0) {
-            supportedTagsByWays.delete(tag.getKey());
-        }
     }
 
     //Print Methods

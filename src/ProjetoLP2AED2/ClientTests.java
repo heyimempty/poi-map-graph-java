@@ -2,15 +2,16 @@ package ProjetoLP2AED2;
 
 import edu.princeton.cs.algs4.Date;
 
-import java.util.ArrayList;
 
-
+/**
+ * This is the ClientTests class to implement all the required testrs
+ */
 public class ClientTests {
 
     public static void main(String[] args) {
 
-        testGetTop5Poi();
-        testGetTop5Poi();
+
+        testGetWaysThatHaveTag();
 
     }
 
@@ -142,7 +143,6 @@ public class ClientTests {
         System.out.print(db.getNonVisitedPois(a, b).toString());
     }
 
-
     public static void testGetTop5Users() {
         Database db = new Database();
 
@@ -262,5 +262,63 @@ public class ClientTests {
         System.out.print(db.getTop5Poi(a, b).toString());
     }
 
+    public static void testGetNodesThatHaveTag() {
+        Database db = new Database();
 
+        Point abc = new Point(10, 20);
+
+        Logs logs = new Logs();
+        Date birthdate = new Date(11, 10, 2001);
+
+        Vehicle car = new Vehicle(VehicleTypes.Car, 100);
+
+        User empty = new User("gil", birthdate, logs, car, 1);
+
+        db.addUser(empty.getId(), empty);
+
+        Node node11 = new Node(abc, 1);
+        Node node112 = new Node(abc, 3);
+
+        Tag test = new Tag("Estrada","Singular");
+        Tag test1 = new Tag("Estrada","Singular2");
+
+        node11.addTag(test);
+        node11.addTag(test1);
+        node112.addTag(test);
+        db.addNode(node112.getId(), node112);
+        db.addNode(node11.getId(),node11);
+
+
+
+
+        System.out.print(db.getNodesThatHaveTag(test1).toString());
+    }
+
+
+    public static void testGetWaysThatHaveTag() {
+        Database db = new Database();
+
+        Point abc = new Point(10, 20);
+        Logs logs = new Logs();
+        Date birthdate = new Date(11, 10, 2001);
+
+        Vehicle car = new Vehicle(VehicleTypes.Car, 100);
+
+        User empty = new User("gil", birthdate, logs, car, 1);
+
+        db.addUser(empty.getId(), empty);
+
+        Node node11 = new Node(abc, 1);
+        Node node112 = new Node(abc, 3);
+
+        Tag test = new Tag("Estrada","Singular");
+        Tag test1 = new Tag("Estrada","Singular2");
+
+        Way way1 = new Way(1,node11,node112,100.0);
+        way1.addTag(test);
+
+        db.addWay(way1.getId(), way1);
+
+        System.out.print(db.getWaysThatHaveTag(test).toString());
+    }
 }

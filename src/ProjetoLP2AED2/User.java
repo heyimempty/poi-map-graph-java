@@ -1,6 +1,9 @@
 package ProjetoLP2AED2;
 import edu.princeton.cs.algs4.Date;
 
+/**
+ * This class represents a user in OSM
+ */
 public class User {
 
   private String name;

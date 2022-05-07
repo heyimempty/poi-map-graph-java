@@ -1,6 +1,8 @@
 package ProjetoLP2AED2;
 
-
+/**
+ * This class represents a tag in OSM which is a pair of key=value
+ */
 public class Tag {
 
     private String key;

@@ -1,5 +1,9 @@
 package ProjetoLP2AED2;
 
+
+/**
+ * This class represents a vehicle in OSM
+ */
 public class Vehicle {
 
   private VehicleTypes type;

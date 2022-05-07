@@ -3,7 +3,10 @@ package ProjetoLP2AED2;
 import edu.princeton.cs.algs4.*;
 import java.util.ArrayList;
 
-public abstract class Way extends DirectedEdge {
+/**
+ * This class represents a way in OSM
+ */
+public class Way extends DirectedEdge {
 
     private int id;
     private Node nodeOrg;
@@ -23,6 +26,10 @@ public abstract class Way extends DirectedEdge {
     }
 
     //Add
+    /**
+     * This method adds a tag to the way
+     * @param tag tag
+     */
     public void addTag(Tag tag) {
         if (this.tags.get(tag.getKey()) == null) {
             this.tags.put(tag.getKey(), new ArrayList<>());
@@ -30,12 +37,21 @@ public abstract class Way extends DirectedEdge {
         this.tags.get(tag.getKey()).add(tag.getValue());
     }
 
+    /**
+     * This method adds a user visit to the way
+     * @param date date
+     * @param user user that visits
+     */
     public void addVisit(Date date, User user) {
         visitHistory.put(user.getId(), date);
     }
 
 
     //Remove
+    /**
+     * This method removes a tag from the way
+     * @param tag tag
+     */
     public void removeTag(Tag tag) {
         this.tags.get(tag.getKey()).remove(tag.getValue());
         if (tags.get(tag.getKey()).size() == 0) {
@@ -43,6 +59,10 @@ public abstract class Way extends DirectedEdge {
         }
     }
 
+    /**
+     * This method removes a user visit from the way
+     * @param user user that visited
+     */
     public void removeVisit(User user) {
         this.visitHistory.delete(user.getId());
     }

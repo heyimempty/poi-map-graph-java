@@ -1,10 +1,13 @@
 package ProjetoLP2AED2;
 
+/**
+ * This class represents a point in osm which are the two coordinates of a node
+ */
 public class Point {
 
   private float latitude;
   private float longitude;
-  private Integer id;
+
   //Constructor
   public Point(float latitude, float longitude) {
     this.latitude = latitude;

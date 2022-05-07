@@ -4,6 +4,8 @@ import edu.princeton.cs.algs4.*;
 
 
 public class Map extends EdgeWeightedDigraph {
+
+    //Constructors
     public Map(int V) {
         super(V);
     }
@@ -19,4 +21,6 @@ public class Map extends EdgeWeightedDigraph {
     public Map(EdgeWeightedDigraph G) {
         super(G);
     }
+
+
 }
