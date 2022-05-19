@@ -1,6 +1,7 @@
 package ProjetoLP2AED2;
 import edu.princeton.cs.algs4.*;
 import java.util.ArrayList;
+import java.util.Iterator;
 
 /**
  * This is the node class which represents an node in OSM
@@ -9,14 +10,16 @@ public class Node {
 
     private Point point;
     private Integer id;
+    private Integer index;
     private final RedBlackBST<Integer, Date> nodeVisitHistory = new RedBlackBST<>();
     private final LinearProbingHashST<String, ArrayList<String>> tags = new LinearProbingHashST<>();
 
     //Constructor
-    public Node(Point point, Integer id) {
+    public Node(Point point, int id) {
         this.point = point;
         this.id = id;
     }
+
 
     //Add
 
@@ -88,15 +91,50 @@ public class Node {
         return tags;
     }
 
+    public RedBlackBST<Integer, Date> getNodeVisitHistory() {
+        return nodeVisitHistory;
+    }
+
+    public Integer getIndex() {
+        return index;
+    }
+
+    public void setIndex(Integer index) {
+        this.index = index;
+    }
+
+
     //ToString
+
+
     @Override
     public String toString() {
-        return "Node={" +
+        return "Node{" +
                 "point=" + point +
                 ", id=" + id +
-                ", dates=" + nodeVisitHistory.size() +
-                ", tags=" + tags +
+                ", index=" + index +
+                ", nodeVisitHistory=" + nodeVisitHistory +
+                ", tags = " + toStringTags() +
                 '}';
     }
+
+    public String toStringTags(){
+        StringBuilder output = new StringBuilder();
+        Iterator<String> iter;
+        for(String key : tags.keys()){
+            iter = tags.get(key).iterator();
+            output.append(key + "=");
+            while(iter.hasNext()){
+                output.append(iter.next()+ ",");
+            }
+        }
+        if(output.length()>0) {
+            output.deleteCharAt(output.length() - 1);
+            return output.toString();
+        }
+        else return "0";
+
+    }
+
 
 }

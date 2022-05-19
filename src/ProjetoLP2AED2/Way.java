@@ -2,6 +2,7 @@ package ProjetoLP2AED2;
 
 import edu.princeton.cs.algs4.*;
 import java.util.ArrayList;
+import java.util.Iterator;
 
 /**
  * This class represents a way in OSM
@@ -11,18 +12,16 @@ public class Way extends DirectedEdge {
     private int id;
     private Node nodeOrg;
     private Node nodeDest;
-    private double weight;
     private final ST<String, ArrayList<String>> tags = new ST<>();
     private final RedBlackBST<Integer, Date> visitHistory = new RedBlackBST<>();
 
 
     //Constructor
     public Way(int id, Node nodeOrg, Node nodeDest, double weight) {
-        super(nodeOrg.getId(), nodeDest.getId(), weight);
+        super(nodeOrg.getIndex(), nodeDest.getIndex(), weight);
         this.id = id;
         this.nodeOrg = nodeOrg;
         this.nodeDest = nodeDest;
-        this.weight = weight;
     }
 
     //Add
@@ -93,13 +92,6 @@ public class Way extends DirectedEdge {
         this.nodeDest = nodeDest;
     }
 
-    public double getWeight() {
-        return weight;
-    }
-
-    public void setWeight(double weight) {
-        this.weight = weight;
-    }
 
     public ST<String, ArrayList<String>> getTags() {
         return tags;
@@ -116,9 +108,23 @@ public class Way extends DirectedEdge {
                 "id=" + id +
                 ", nodeOrg=" + nodeOrg +
                 ", nodeDest=" + nodeDest +
-                ", weight=" + weight +
-                ", tags=" + tags +
+                ", tags=" + toStringTags() +
                 ", visitHistory=" + visitHistory +
+                ", weight =" + weight() +
                 '}';
+    }
+
+    public String toStringTags(){
+        StringBuilder output = new StringBuilder();
+        Iterator<String> iter;
+        for(String key : tags.keys()){
+            iter = tags.get(key).iterator();
+            output.append(key + "=");
+            while(iter.hasNext()){
+                output.append(iter.next()+ ",");
+            }
+        }
+        output.deleteCharAt(output.length()-1);
+        return output.toString();
     }
 }

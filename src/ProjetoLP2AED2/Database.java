@@ -2,16 +2,21 @@ package ProjetoLP2AED2;
 
 import edu.princeton.cs.algs4.*;
 
+import java.io.File;
 import java.util.ArrayList;
 
 /**
  * This is the database class which keeps all the data stored in one class
  */
 public class Database {
+
+    //Singleton class
+    private static Database single_instance = null;
+
     private final LinearProbingHashST<Integer, Point> listPoints = new LinearProbingHashST<>();
     private final RedBlackBST<Date, Integer> listTimestamps = new RedBlackBST<>();
     private final LinearProbingHashST<Integer, Node> listNodes = new LinearProbingHashST<>();
-    private final LinearProbingHashST<Integer, Poi> listPois = new LinearProbingHashST<>();
+    //private final LinearProbingHashST<Integer, Poi> listPois = new LinearProbingHashST<>();
     private final LinearProbingHashST<Integer, Way> listWays = new LinearProbingHashST<>();
     private final LinearProbingHashST<Integer, User> listUsers = new LinearProbingHashST<>();
     private final LinearProbingHashST<String, ArrayList<String>> supportedTagsByNodes = new LinearProbingHashST<>();
@@ -19,7 +24,55 @@ public class Database {
 
 
     //Constructor
-    public Database() {
+    private Database() {
+    }
+
+    //Singleton static method
+    public static Database newDatabase() {
+        if (single_instance == null) {
+            single_instance = new Database();
+        }
+        return single_instance;
+    }
+
+    //Helpful Methods
+
+    public double getWeight(Node a, Node b) {
+
+        double lon1 = Math.toRadians(a.getPoint().getLongitude());
+        double lon2 = Math.toRadians(b.getPoint().getLongitude());
+        double lat1 = Math.toRadians(a.getPoint().getLatitude());
+        double lat2 = Math.toRadians(b.getPoint().getLatitude());
+        double dlon = lon2 - lon1;
+        double dlat = lat2 - lat1;
+
+        double abc = Math.pow(Math.sin(dlat / 2), 2)
+                + Math.cos(lat1) * Math.cos(lat2)
+                * Math.pow(Math.sin(dlon / 2), 2);
+
+        double c = 2 * Math.asin(Math.sqrt(abc));
+
+        double r = 6371;
+        return c * r * 1000;
+
+    }
+
+    public Integer getNodeIdbyIndex(Integer index) {
+        for (Integer key : listNodes.keys()) {
+            if (listNodes.get(key).getIndex() == index) {
+                return key;
+            }
+        }
+        return null;
+    }
+
+    public Integer getWayIdbyEdge(Integer v, Integer w) {
+        for (Integer key : listWays.keys()) {
+            if (listWays.get(key).getNodeOrg().getIndex() == v && listWays.get(key).getNodeDest().getIndex() == w) {
+                return key;
+            }
+        }
+        return null;
     }
 
 
@@ -28,8 +81,9 @@ public class Database {
 
     /**
      * This class gets the visited points of interest by a user in a given period
-     * @param user user
-     * @param start start of the period
+     *
+     * @param user   user
+     * @param start  start of the period
      * @param finish end of the period
      * @return ArrayList that contains all the points of interest
      */
@@ -45,8 +99,9 @@ public class Database {
 
     /**
      * This class gets the non visited points of interest by a user in a given period
-     * @param user user
-     * @param start start of the period
+     *
+     * @param user   user
+     * @param start  start of the period
      * @param finish end of the period
      * @return ArrayList that contains all the points of interest
      */
@@ -64,8 +119,9 @@ public class Database {
 
     /**
      * This class gets the users that visited a certain point of interest in a given period
-     * @param poi point of interest
-     * @param start start of the period
+     *
+     * @param poi    point of interest
+     * @param start  start of the period
      * @param finish end of the period
      * @return ArrayList that contains all the users
      */
@@ -81,7 +137,8 @@ public class Database {
 
     /**
      * This class gets the non visited points of interest in a given period
-     * @param start start of the period
+     *
+     * @param start  start of the period
      * @param finish end of the period
      * @return ArrayList that contains all the points of interest
      */
@@ -103,7 +160,8 @@ public class Database {
 
     /**
      * This class gets the Top5 Users that visited the most points of interest in a given period
-     * @param start start of the period
+     *
+     * @param start  start of the period
      * @param finish end of the period
      * @return ArrayList that contains all the users
      */
@@ -131,7 +189,8 @@ public class Database {
 
     /**
      * This class gets the Top5 points of interest that were most visited
-     * @param start start of the period
+     *
+     * @param start  start of the period
      * @param finish end of the period
      * @return ArrayList that contains all the points of interest
      */
@@ -164,6 +223,7 @@ public class Database {
 
     /**
      * This class gets all the nodes that have a certain tag on them
+     *
      * @param tag tag
      * @return ArrayList that contains all the nodes
      */
@@ -179,6 +239,7 @@ public class Database {
 
     /**
      * This class gets all the nodes that have a certain tag on them
+     *
      * @param tag tag
      * @return ArrayList that contains all the nodes
      */
@@ -197,6 +258,7 @@ public class Database {
 
     /**
      * This class adds a point to the list of points
+     *
      * @param point point
      */
     public void addPoint(Point point) {
@@ -205,8 +267,9 @@ public class Database {
 
     /**
      * This class adds a timestamp to the list of timestamps
+     *
      * @param value key
-     * @param date date
+     * @param date  date
      */
     public void addTimestamp(Integer value, Date date) {
         this.listTimestamps.put(date, value);
@@ -214,7 +277,8 @@ public class Database {
 
     /**
      * This class adds a node to the list of node
-     * @param id node id
+     *
+     * @param id   node id
      * @param node node
      */
     public void addNode(Integer id, Node node) {
@@ -223,16 +287,19 @@ public class Database {
 
     /**
      * This class adds a poi to the list of pois
-     * @param id poi id
+     *
+     * @param id  poi id
      * @param poi poi
      */
+    /*
     public void addPoi(Integer id, Poi poi) {
         this.listPois.put(id, poi);
     }
-
+*/
     /**
      * This class adds a way to the list of ways
-     * @param id way id
+     *
+     * @param id  way id
      * @param way way
      */
     public void addWay(Integer id, Way way) {
@@ -241,7 +308,8 @@ public class Database {
 
     /**
      * This class adds a user to the list of users
-     * @param id user id
+     *
+     * @param id   user id
      * @param user user
      */
     public void addUser(Integer id, User user) {
@@ -250,6 +318,7 @@ public class Database {
 
     /**
      * This class adds a tag to the list of supported tags by nodes
+     *
      * @param tag tag
      */
     public void addSupportedTagByNodes(Tag tag) {
@@ -261,6 +330,7 @@ public class Database {
 
     /**
      * This class adds a tag to the list of supported tags by ways
+     *
      * @param tag tag
      */
     public void addSupportedTagByWay(Tag tag) {
@@ -275,6 +345,7 @@ public class Database {
 
     /**
      * This class removes a point from the list of points
+     *
      * @param id Point id
      */
     public void removePoint(Integer id) {
@@ -283,6 +354,7 @@ public class Database {
 
     /**
      * This class removes a timestamp from the list of timestamps
+     *
      * @param date date
      */
     public void removeTimestamp(Date date) {
@@ -291,6 +363,7 @@ public class Database {
 
     /**
      * This class removes a node from the list of nodes
+     *
      * @param id node id
      */
     public void removeNode(Integer id) {
@@ -299,14 +372,17 @@ public class Database {
 
     /**
      * This class removes a poi from the list of pois
+     *
      * @param id poi id
      */
+    /*
     public void removePoi(Integer id) {
         this.listPois.delete(id);
     }
-
+*/
     /**
      * This class removes a way from the list of ways
+     *
      * @param id way id
      */
     public void removeWay(Integer id) {
@@ -315,6 +391,7 @@ public class Database {
 
     /**
      * This class removes a user from the list of users
+     *
      * @param user user
      */
     public void removeUser(User user) {
@@ -333,6 +410,7 @@ public class Database {
 
     /**
      * This class removes a tag from the supported tags by nodes
+     *
      * @param tag tag
      */
     public void removeSupportedTagsByNodes(Tag tag) {
@@ -344,6 +422,7 @@ public class Database {
 
     /**
      * This class removes a tag from the supported tags by ways
+     *
      * @param tag tag
      */
     public void removeSupportedTagsByWays(Tag tag) {
@@ -366,9 +445,12 @@ public class Database {
         return listNodes;
     }
 
-    public LinearProbingHashST<Integer, Poi> getListPois() {
+
+    /*public LinearProbingHashST<Integer, Poi> getListPois() {
         return listPois;
     }
+
+     */
 
     public LinearProbingHashST<Integer, Way> getListWays() {
         return listWays;
@@ -406,11 +488,14 @@ public class Database {
         }
     }
 
+    /*
     public void printListPois() {
         for (Integer key : listPois.keys()) {
             System.out.println(listPois.get(key).toString());
         }
     }
+
+*/
 
     public void printListWays() {
         for (Integer key : listWays.keys()) {
@@ -428,9 +513,64 @@ public class Database {
         System.out.println("Printing current status");
         printListUsers();
         printListNodes();
-        printListPois();
+        //printListPois();
         printListWays();
         printListTimestamps();
     }
 
+    //Initialize Database
+
+
+    public void readNodes() {
+        In infile = new In("Data/inputNodes.txt");
+        String line;
+        while ((line = infile.readLine()) != null) {
+            String data[] = line.split(",");
+            Integer id = Integer.parseInt(data[0]);
+            Point point = new Point(Float.parseFloat(data[1]), Float.parseFloat(data[2]));
+            Node node = new Node(point, id);
+            node.setIndex(listNodes.size());
+            if (data.length > 3) {
+                for (int i = 3; i < data.length; i = i + 2) {
+                    Tag tag = new Tag(data[i], data[i + 1]);
+                    node.addTag(tag);
+                }
+            }
+            addNode(node.getId(), node);
+        }
+    }
+
+    public void readWays() {
+        In infile = new In("Data/inputWays.txt");
+        String line;
+        while ((line = infile.readLine()) != null) {
+            String data[] = line.split(",");
+            Integer id = Integer.parseInt(data[0]);
+            Node nodeOrg = listNodes.get(Integer.parseInt(data[1]));
+            Node nodeDest = listNodes.get(Integer.parseInt(data[2]));
+            Double weight = getWeight(nodeOrg, nodeDest);
+            Way way = new Way(id, nodeOrg, nodeDest, weight);
+            if (data.length > 4) {
+                for (int i = 4; i < data.length; i = i + 2) {
+                    Tag tag = new Tag(data[i], data[i + 1]);
+                    way.addTag(tag);
+                }
+            }
+            addWay(way.getId(), way);
+        }
+    }
+
+
+    public void createGraphFile() {
+        Out outfile = new Out("<path-to-repo>\\ProjetoLP2AED2\\src\\Data\\Graph.txt");
+
+        outfile.println(getListNodes().size());
+        outfile.println(getListWays().size());
+        for (Integer key : listWays.keys()) {
+            outfile.println(listWays.get(key).getNodeOrg().getIndex() + " " + listWays.get(key).getNodeDest().getIndex() + " " + listWays.get(key).weight());
+        }
+
+    }
 }
+
+

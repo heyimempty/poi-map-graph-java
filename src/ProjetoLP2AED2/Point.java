@@ -1,5 +1,6 @@
 package ProjetoLP2AED2;
 
+import java.awt.geom.Point2D;
 /**
  * This class represents a point in osm which are the two coordinates of a node
  */
