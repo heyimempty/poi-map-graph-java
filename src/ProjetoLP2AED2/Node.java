@@ -1,12 +1,16 @@
 package ProjetoLP2AED2;
-import edu.princeton.cs.algs4.*;
+import edu.princeton.cs.algs4.Date;
+import edu.princeton.cs.algs4.LinearProbingHashST;
+import edu.princeton.cs.algs4.RedBlackBST;
+
+import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.Iterator;
 
 /**
  * This is the node class which represents an node in OSM
  */
-public class Node {
+public class Node implements Serializable {
 
     private Point point;
     private Integer id;

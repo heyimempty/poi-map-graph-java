@@ -1,11 +1,17 @@
 package ProjetoLP2AED2;
+import edu.princeton.cs.algs4.DijkstraSP;
+import edu.princeton.cs.algs4.DirectedEdge;
+import edu.princeton.cs.algs4.EdgeWeightedDigraph;
 
-import edu.princeton.cs.algs4.*;
+import java.io.FileOutputStream;
+import java.io.IOException;
+import java.io.ObjectOutputStream;
+import java.io.Serializable;
 
 
-public class Map {
+public class Map implements Serializable {
 
-    private Database database = Database.newDatabase();
+    private Database database = Database.getInstance();
 
     private EdgeWeightedDigraph EWD;
 
@@ -13,13 +19,15 @@ public class Map {
         this.EWD = EWD;
     }
 
+    public Map() {
+    }
 
-    public double smallestDistanceBetweenNodes(EdgeWeightedDigraph EWD,Node a, Node b){
+    public double smallestDistanceBetweenNodes(EdgeWeightedDigraph EWD, Node a, Node b){
         DijkstraSP sp = new DijkstraSP(EWD,a.getIndex());
         return sp.distTo(b.getIndex());
     }
 
-    public Iterable<DirectedEdge> shortestPath(Node a,Node b){
+    public Iterable<DirectedEdge> shortestPath(Node a, Node b){
         DijkstraSP sp = new DijkstraSP(EWD,a.getIndex());
         return sp.pathTo(b.getIndex());
     }
@@ -33,9 +41,6 @@ public class Map {
         }
         return true;
     }
-
-
-
 
     //Add and Remove Tags
     public void addVertexTag(Integer vertex, Tag tag){
@@ -68,5 +73,7 @@ public class Map {
     public void setEWD(EdgeWeightedDigraph EWD) {
         this.EWD = EWD;
     }
+
+    //Save
 
 }

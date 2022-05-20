@@ -1,6 +1,7 @@
 package ProjetoLP2AED2;
 
-import edu.princeton.cs.algs4.Date;
+import edu.princeton.cs.algs4.*;
+
 
 /**
  * This class represents an User of Type admin

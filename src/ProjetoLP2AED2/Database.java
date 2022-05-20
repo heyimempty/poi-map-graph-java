@@ -2,96 +2,89 @@ package ProjetoLP2AED2;
 
 import edu.princeton.cs.algs4.*;
 
-import java.io.File;
+import javax.xml.crypto.Data;
+import java.io.*;
 import java.util.ArrayList;
 
 /**
  * This is the database class which keeps all the data stored in one class
  */
-public class Database {
+public class Database implements Serializable {
 
     //Singleton class
-    private static Database single_instance = null;
-
-    private final LinearProbingHashST<Integer, Point> listPoints = new LinearProbingHashST<>();
-    private final RedBlackBST<Date, Integer> listTimestamps = new RedBlackBST<>();
-    private final LinearProbingHashST<Integer, Node> listNodes = new LinearProbingHashST<>();
-    //private final LinearProbingHashST<Integer, Poi> listPois = new LinearProbingHashST<>();
-    private final LinearProbingHashST<Integer, Way> listWays = new LinearProbingHashST<>();
-    private final LinearProbingHashST<Integer, User> listUsers = new LinearProbingHashST<>();
-    private final LinearProbingHashST<String, ArrayList<String>> supportedTagsByNodes = new LinearProbingHashST<>();
-    private final LinearProbingHashST<String, ArrayList<String>> supportedTagsByWays = new LinearProbingHashST<>();
+    private static Database instance = new Database();
 
 
-    //Constructor
-    private Database() {
-    }
+        private final LinearProbingHashST<Integer, Point> listPoints = new LinearProbingHashST<>();
+        private final RedBlackBST<Date, Integer> listTimestamps = new RedBlackBST<>();
+        private final LinearProbingHashST<Integer, Node> listNodes = new LinearProbingHashST<>();
+        private final LinearProbingHashST<Integer, Way> listWays = new LinearProbingHashST<>();
+        private final LinearProbingHashST<Integer, User> listUsers = new LinearProbingHashST<>();
+        private final LinearProbingHashST<String, ArrayList<String>> supportedTagsByNodes = new LinearProbingHashST<>();
+        private final LinearProbingHashST<String, ArrayList<String>> supportedTagsByWays = new LinearProbingHashST<>();
 
-    //Singleton static method
-    public static Database newDatabase() {
-        if (single_instance == null) {
-            single_instance = new Database();
+
+        //Constructor
+        private Database() {
         }
-        return single_instance;
-    }
 
-    //Helpful Methods
 
-    public double getWeight(Node a, Node b) {
+        //Helpful Methods
 
-        double lon1 = Math.toRadians(a.getPoint().getLongitude());
-        double lon2 = Math.toRadians(b.getPoint().getLongitude());
-        double lat1 = Math.toRadians(a.getPoint().getLatitude());
-        double lat2 = Math.toRadians(b.getPoint().getLatitude());
-        double dlon = lon2 - lon1;
-        double dlat = lat2 - lat1;
+        public double getWeight(Node a, Node b) {
 
-        double abc = Math.pow(Math.sin(dlat / 2), 2)
-                + Math.cos(lat1) * Math.cos(lat2)
-                * Math.pow(Math.sin(dlon / 2), 2);
+            double lon1 = Math.toRadians(a.getPoint().getLongitude());
+            double lon2 = Math.toRadians(b.getPoint().getLongitude());
+            double lat1 = Math.toRadians(a.getPoint().getLatitude());
+            double lat2 = Math.toRadians(b.getPoint().getLatitude());
+            double dlon = lon2 - lon1;
+            double dlat = lat2 - lat1;
 
-        double c = 2 * Math.asin(Math.sqrt(abc));
+            double abc = Math.pow(Math.sin(dlat / 2), 2)
+                    + Math.cos(lat1) * Math.cos(lat2)
+                    * Math.pow(Math.sin(dlon / 2), 2);
 
-        double r = 6371;
-        return c * r * 1000;
+            double c = 2 * Math.asin(Math.sqrt(abc));
 
-    }
+            double r = 6371;
+            return c * r * 1000;
 
-    public Integer getNodeIdbyIndex(Integer index) {
-        for (Integer key : listNodes.keys()) {
-            if (listNodes.get(key).getIndex() == index) {
-                return key;
+        }
+
+        public Integer getNodeIdbyIndex(Integer index) {
+            for (Integer key : listNodes.keys()) {
+                if (listNodes.get(key).getIndex() == index) {
+                    return key;
+                }
             }
+            return null;
         }
-        return null;
-    }
 
-    public Integer getWayIdbyEdge(Integer v, Integer w) {
-        for (Integer key : listWays.keys()) {
-            if (listWays.get(key).getNodeOrg().getIndex() == v && listWays.get(key).getNodeDest().getIndex() == w) {
-                return key;
+        public Integer getWayIdbyEdge(Integer v, Integer w) {
+            for (Integer key : listWays.keys()) {
+                if (listWays.get(key).getNodeOrg().getIndex() == v && listWays.get(key).getNodeDest().getIndex() == w) {
+                    return key;
+                }
             }
+            return null;
         }
-        return null;
-    }
 
 
+        //Search Methods
 
-    //Search Methods
-
-    /**
-     * This class gets the visited points of interest by a user in a given period
-     *
-     * @param user   user
-     * @param start  start of the period
-     * @param finish end of the period
-     * @return ArrayList that contains all the points of interest
-     */
+        /**
+         * This class gets the visited points of interest by a user in a given period
+         *
+         * @param user   user
+         * @param start  start of the period
+         * @param finish end of the period
+         * @return ArrayList that contains all the points of interest
+         */
     public ArrayList<Poi> getVisitedPoiByUser(User user, Date start, Date finish) {
         ArrayList<Poi> VisitedPoiByUser = new ArrayList<>();
-        for (Integer poiID : listPois.keys()) {
-            if (listPois.get(poiID).getVisitHistory().contains(user.getId()) && (start.isBefore(listPois.get(poiID).getVisitHistory().get(user.getId())) || finish.isAfter(listPois.get(poiID).getVisitHistory().get(user.getId())))) {
-                VisitedPoiByUser.add(listPois.get(poiID));
+        for (Integer poiID : listNodes.keys()) {
+            if (listNodes.get(poiID) instanceof Poi && listNodes.get(poiID).getVisitHistory().contains(user.getId()) && (start.isBefore(listNodes.get(poiID).getVisitHistory().get(user.getId())) || finish.isAfter(listNodes.get(poiID).getVisitHistory().get(user.getId())))) {
+                VisitedPoiByUser.add((Poi) listNodes.get(poiID));
             }
         }
         return VisitedPoiByUser;
@@ -107,11 +100,11 @@ public class Database {
      */
     public ArrayList<Poi> getNonVisitedPoiByUser(User user, Date start, Date finish) {
         ArrayList<Poi> NonVisitedPoiByUser = new ArrayList<>();
-        for (Integer poiID : listPois.keys()) {
-            if (!listPois.get(poiID).getVisitHistory().contains(user.getId())) {
-                NonVisitedPoiByUser.add(listPois.get(poiID));
-            } else if (listPois.get(poiID).getVisitHistory().contains(user.getId()) && (start.isAfter(listPois.get(poiID).getVisitHistory().get(user.getId())) || finish.isBefore(listPois.get(poiID).getVisitHistory().get(user.getId())))) {
-                NonVisitedPoiByUser.add(listPois.get(poiID));
+        for (Integer poiID : listNodes.keys()) {
+            if (!listNodes.get(poiID).getVisitHistory().contains(user.getId()) && listNodes.get(poiID) instanceof Poi) {
+                NonVisitedPoiByUser.add((Poi) listNodes.get(poiID));
+            } else if (listNodes.get(poiID) instanceof Poi && listNodes.get(poiID).getVisitHistory().contains(user.getId()) && (start.isAfter(listNodes.get(poiID).getVisitHistory().get(user.getId())) || finish.isBefore(listNodes.get(poiID).getVisitHistory().get(user.getId())))) {
+                NonVisitedPoiByUser.add((Poi) listNodes.get(poiID));
             }
         }
         return NonVisitedPoiByUser;
@@ -144,13 +137,13 @@ public class Database {
      */
     public ArrayList<Poi> getNonVisitedPois(Date start, Date finish) {
         ArrayList<Poi> NonVisitedPois = new ArrayList<>();
-        for (Integer poiID : listPois.keys()) {
-            if (listPois.get(poiID).getVisitHistory().size() == 0) {
-                NonVisitedPois.add(listPois.get(poiID));
+        for (Integer poiID : listNodes.keys()) {
+            if (listNodes.get(poiID).getVisitHistory().size() == 0 && listNodes.get(poiID) instanceof Poi) {
+                NonVisitedPois.add((Poi) listNodes.get(poiID));
             } else {
-                for (Integer userId : listPois.get(poiID).getVisitHistory().keys()) {
-                    if (start.isAfter(listPois.get(poiID).getVisitHistory().get(userId)) || finish.isBefore(listPois.get(poiID).getVisitHistory().get(userId))) {
-                        NonVisitedPois.add(listPois.get(poiID));
+                for (Integer userId : listNodes.get(poiID).getVisitHistory().keys()) {
+                    if (listNodes.get(poiID) instanceof Poi && (start.isAfter(listNodes.get(poiID).getVisitHistory().get(userId)) || finish.isBefore(listNodes.get(poiID).getVisitHistory().get(userId)))) {
+                        NonVisitedPois.add((Poi) listNodes.get(poiID));
                     }
                 }
             }
@@ -198,10 +191,10 @@ public class Database {
         ArrayList<Poi> Top5Poi = new ArrayList<>();
         BST<Integer, Integer> PoiVisits = new BST<>();
         Integer max, keyaux, aux;
-        for (Integer poiID : listPois.keys()) {
+        for (Integer poiID : listNodes.keys()) {
             aux = 0;
-            for (Integer userID : listPois.get(poiID).getVisitHistory().keys()) {
-                if (start.isBefore(listPois.get(poiID).getVisitHistory().get(userID)) && finish.isAfter(listPois.get(poiID).getVisitHistory().get(userID))) {
+            for (Integer userID : listNodes.get(poiID).getVisitHistory().keys()) {
+                if (listNodes.get(poiID) instanceof Poi && start.isBefore(listNodes.get(poiID).getVisitHistory().get(userID)) && finish.isAfter(listNodes.get(poiID).getVisitHistory().get(userID))) {
                     PoiVisits.put(poiID, ++aux);
                 }
             }
@@ -215,7 +208,7 @@ public class Database {
                     keyaux = poiID;
                 }
             }
-            Top5Poi.add(listPois.get(keyaux));
+            Top5Poi.add((Poi) listNodes.get(keyaux));
             PoiVisits.delete(keyaux);
         }
         return Top5Poi;
@@ -286,17 +279,6 @@ public class Database {
     }
 
     /**
-     * This class adds a poi to the list of pois
-     *
-     * @param id  poi id
-     * @param poi poi
-     */
-    /*
-    public void addPoi(Integer id, Poi poi) {
-        this.listPois.put(id, poi);
-    }
-*/
-    /**
      * This class adds a way to the list of ways
      *
      * @param id  way id
@@ -321,7 +303,7 @@ public class Database {
      *
      * @param tag tag
      */
-    public void addSupportedTagByNodes(Tag tag) {
+    public void addSupportedTagsByNodes(Tag tag) {
         if (this.supportedTagsByNodes.get(tag.getKey()) == null) {
             this.supportedTagsByNodes.put(tag.getKey(), new ArrayList<>());
         }
@@ -333,7 +315,7 @@ public class Database {
      *
      * @param tag tag
      */
-    public void addSupportedTagByWay(Tag tag) {
+    public void addSupportedTagsByWays(Tag tag) {
         if (this.supportedTagsByWays.get(tag.getKey()) == null) {
             this.supportedTagsByWays.put(tag.getKey(), new ArrayList<>());
         }
@@ -371,16 +353,6 @@ public class Database {
     }
 
     /**
-     * This class removes a poi from the list of pois
-     *
-     * @param id poi id
-     */
-    /*
-    public void removePoi(Integer id) {
-        this.listPois.delete(id);
-    }
-*/
-    /**
      * This class removes a way from the list of ways
      *
      * @param id way id
@@ -401,11 +373,7 @@ public class Database {
                 listNodes.get(key).getVisitHistory().delete(user.getId());
             }
         }
-        for (Integer key : listPois.keys()) {
-            if (listPois.get(key).getVisitHistory().contains(user.getId())) {
-                listPois.get(key).getVisitHistory().delete(user.getId());
-            }
-        }
+
     }
 
     /**
@@ -445,13 +413,6 @@ public class Database {
         return listNodes;
     }
 
-
-    /*public LinearProbingHashST<Integer, Poi> getListPois() {
-        return listPois;
-    }
-
-     */
-
     public LinearProbingHashST<Integer, Way> getListWays() {
         return listWays;
     }
@@ -488,14 +449,6 @@ public class Database {
         }
     }
 
-    /*
-    public void printListPois() {
-        for (Integer key : listPois.keys()) {
-            System.out.println(listPois.get(key).toString());
-        }
-    }
-
-*/
 
     public void printListWays() {
         for (Integer key : listWays.keys()) {
@@ -528,12 +481,14 @@ public class Database {
             String data[] = line.split(",");
             Integer id = Integer.parseInt(data[0]);
             Point point = new Point(Float.parseFloat(data[1]), Float.parseFloat(data[2]));
+            addPoint(point);
             Node node = new Node(point, id);
             node.setIndex(listNodes.size());
             if (data.length > 3) {
                 for (int i = 3; i < data.length; i = i + 2) {
                     Tag tag = new Tag(data[i], data[i + 1]);
                     node.addTag(tag);
+                    addSupportedTagsByNodes(tag);
                 }
             }
             addNode(node.getId(), node);
@@ -554,6 +509,7 @@ public class Database {
                 for (int i = 4; i < data.length; i = i + 2) {
                     Tag tag = new Tag(data[i], data[i + 1]);
                     way.addTag(tag);
+                    addSupportedTagsByWays(tag);
                 }
             }
             addWay(way.getId(), way);
@@ -570,6 +526,54 @@ public class Database {
             outfile.println(listWays.get(key).getNodeOrg().getIndex() + " " + listWays.get(key).getNodeDest().getIndex() + " " + listWays.get(key).weight());
         }
 
+    }
+
+
+    //Save Database
+
+    public static Database getInstance(){
+        return instance;
+    }
+
+    public void serializeDB() {
+        Database database = Database.getInstance();
+        try {
+            //Saving of object in a file
+            FileOutputStream file = new FileOutputStream("src/Data/database.ser");
+            ObjectOutputStream out = new ObjectOutputStream(file);
+            // Method for serialization of object
+            out.writeObject(database);
+            out.close();
+            file.close();
+            System.out.println("Object has been serialized");
+
+        } catch (IOException ex) {
+            System.out.println("IOException is caught");
+            ex.printStackTrace();
+        }
+
+    }
+
+    protected Object readResolve() {
+        return getInstance();
+    }
+
+    public void deserializeDB() {
+        try {
+            // Reading the object from a file
+            FileInputStream file = new FileInputStream("src/Data/database.ser");
+            ObjectInputStream in = new ObjectInputStream(file);
+            // Method for deserialization of object
+            Database database = (Database) in.readObject();
+            in.close();
+            file.close();
+        } catch (IOException ex) {
+            System.out.println("IOException is caught");
+            ex.printStackTrace();
+        } catch (ClassNotFoundException ex) {
+            System.out.println("ClassNotFoundException is caught");
+
+        }
     }
 }
 

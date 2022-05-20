@@ -1,10 +1,12 @@
 package ProjetoLP2AED2;
 
-import java.awt.geom.Point2D;
+
+import java.io.Serializable;
+
 /**
  * This class represents a point in osm which are the two coordinates of a node
  */
-public class Point {
+public class Point implements Serializable {
 
   private float latitude;
   private float longitude;

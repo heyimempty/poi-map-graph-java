@@ -1,13 +1,18 @@
 package ProjetoLP2AED2;
 
-import edu.princeton.cs.algs4.*;
+import edu.princeton.cs.algs4.Date;
+import edu.princeton.cs.algs4.DirectedEdge;
+import edu.princeton.cs.algs4.RedBlackBST;
+import edu.princeton.cs.algs4.ST;
+
+import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.Iterator;
 
 /**
  * This class represents a way in OSM
  */
-public class Way extends DirectedEdge {
+public class Way extends DirectedEdge implements Serializable {
 
     private int id;
     private Node nodeOrg;

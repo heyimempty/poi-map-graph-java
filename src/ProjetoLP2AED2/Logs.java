@@ -1,12 +1,13 @@
 package ProjetoLP2AED2;
 
-
 import edu.princeton.cs.algs4.Date;
+
+import java.io.Serializable;
 
 /**
  * This is the logs class which keeps the users logs
  */
-public class Logs {
+public class Logs implements Serializable {
 
   public String message;
 

@@ -1,10 +1,12 @@
 package ProjetoLP2AED2;
 
 
+import java.io.Serializable;
+
 /**
  * This class represents a vehicle in OSM
  */
-public class Vehicle {
+public class Vehicle implements Serializable {
 
   private VehicleTypes type;
   private double weight;

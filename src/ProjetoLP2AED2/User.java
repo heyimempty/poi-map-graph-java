@@ -1,10 +1,12 @@
 package ProjetoLP2AED2;
 import edu.princeton.cs.algs4.Date;
 
+import java.io.Serializable;
+
 /**
  * This class represents a user in OSM
  */
-public class User {
+public class User implements Serializable {
 
   private String name;
   private Date birthdate;
