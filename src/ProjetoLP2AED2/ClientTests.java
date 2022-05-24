@@ -1,9 +1,5 @@
 package ProjetoLP2AED2;
 
-import edu.princeton.cs.algs4.EdgeWeightedDigraph;
-import edu.princeton.cs.algs4.In;
-
-
 /**
  * This is the ClientTests class to implement all the required testrs
  */

@@ -2,7 +2,6 @@ package ProjetoLP2AED2;
 
 import edu.princeton.cs.algs4.*;
 
-import javax.xml.crypto.Data;
 import java.io.*;
 import java.util.ArrayList;
 
