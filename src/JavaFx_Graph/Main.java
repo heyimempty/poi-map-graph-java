@@ -1,4 +1,4 @@
-package graph;
+package JavaFx_Graph;
 
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;

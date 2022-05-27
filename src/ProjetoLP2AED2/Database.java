@@ -32,10 +32,10 @@ public class Database implements Serializable {
 
         public double getWeight(Node a, Node b) {
 
-            double lon1 = Math.toRadians(a.getPoint().getLongitude());
-            double lon2 = Math.toRadians(b.getPoint().getLongitude());
-            double lat1 = Math.toRadians(a.getPoint().getLatitude());
-            double lat2 = Math.toRadians(b.getPoint().getLatitude());
+            double lon1 = Math.toRadians(a.getPoint().getX());
+            double lon2 = Math.toRadians(b.getPoint().getX());
+            double lat1 = Math.toRadians(a.getPoint().getY());
+            double lat2 = Math.toRadians(b.getPoint().getY());
             double dlon = lon2 - lon1;
             double dlat = lat2 - lat1;
 
@@ -244,6 +244,36 @@ public class Database implements Serializable {
         }
         return WaysThatHaveTag;
     }
+
+
+    public ArrayList<Poi> getClosestTrafficLight(Point point){
+        ArrayList<Poi> ClosestTrafficLight = new ArrayList<>();
+        ArrayList<Poi> Top5Poi=new ArrayList<>();
+        Tag aux = new Tag("highway","traffic_signals");
+        Poi max;
+        float distance;
+        for (Integer node : listNodes.keys()){
+            if(listNodes.get(node) instanceof Poi){
+                if((listNodes.get(node)).getTags().contains(aux.getKey())){
+                    Top5Poi.add((Poi)listNodes.get(node));
+                }
+            }
+        }
+        for (int i = 0; i < 5; i++) {
+            max = null;
+            distance=0;
+            for (Poi poi : Top5Poi) {
+                if (poi.getPoint().dist(point) < distance) {
+                    max = poi;
+                    distance=poi.getPoint().dist(point);
+                }
+            }
+            ClosestTrafficLight.add(max);
+            Top5Poi.remove(max);
+        }
+        return Top5Poi;
+    }
+
 
 
     //Add to database
@@ -472,6 +502,12 @@ public class Database implements Serializable {
 
     //Initialize Database
 
+    public void startDatabase(){
+        readNodes();
+        readWays();
+        createGraphFile();
+        createEdgeWeightedDigraphFile();
+    }
 
     public void readNodes() {
         In infile = new In("Data/inputNodes.txt");
@@ -492,6 +528,7 @@ public class Database implements Serializable {
             }
             addNode(node.getId(), node);
         }
+        infile.close();
     }
 
     public void readWays() {
@@ -513,8 +550,29 @@ public class Database implements Serializable {
             }
             addWay(way.getId(), way);
         }
+        infile.close();
     }
 
+    public void saveNodes(){
+        Out outfile = new Out("Data/outputNodes.txt");
+        for(Integer key : listNodes.keys()) {
+            outfile.print(listNodes.get(key).getId() + "," + listNodes.get(key).getPoint().getX() + "," + listNodes.get(key).getPoint().getY() + ",");
+
+        }
+        outfile.close();
+    }
+
+    public void createEdgeWeightedDigraphFile() {
+        Out outfile = new Out("<path-to-repo>\\ProjetoLP2AED2\\src\\Data\\EdgeWeightedDigraph.txt");
+
+        outfile.println(getListNodes().size());
+        outfile.println(getListWays().size());
+        for (Integer key : listWays.keys()) {
+            outfile.println(listWays.get(key).getNodeOrg().getIndex() + " " + listWays.get(key).getNodeDest().getIndex() + " " + listWays.get(key).weight());
+        }
+        outfile.close();
+
+    }
 
     public void createGraphFile() {
         Out outfile = new Out("<path-to-repo>\\ProjetoLP2AED2\\src\\Data\\Graph.txt");
@@ -522,11 +580,11 @@ public class Database implements Serializable {
         outfile.println(getListNodes().size());
         outfile.println(getListWays().size());
         for (Integer key : listWays.keys()) {
-            outfile.println(listWays.get(key).getNodeOrg().getIndex() + " " + listWays.get(key).getNodeDest().getIndex() + " " + listWays.get(key).weight());
+            outfile.println(listWays.get(key).getNodeOrg().getIndex() + " " + listWays.get(key).getNodeDest().getIndex());
         }
+        outfile.close();
 
     }
-
 
     //Save Database
 
@@ -538,7 +596,7 @@ public class Database implements Serializable {
         Database database = Database.getInstance();
         try {
             //Saving of object in a file
-            FileOutputStream file = new FileOutputStream("src/Data/database.ser");
+            FileOutputStream file = new FileOutputStream("src/Data/database.bin");
             ObjectOutputStream out = new ObjectOutputStream(file);
             // Method for serialization of object
             out.writeObject(database);
@@ -560,7 +618,7 @@ public class Database implements Serializable {
     public void deserializeDB() {
         try {
             // Reading the object from a file
-            FileInputStream file = new FileInputStream("src/Data/database.ser");
+            FileInputStream file = new FileInputStream("src/Data/database.bin");
             ObjectInputStream in = new ObjectInputStream(file);
             // Method for deserialization of object
             Database database = (Database) in.readObject();

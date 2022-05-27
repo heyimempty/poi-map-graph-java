@@ -1,7 +1,7 @@
 package ProjetoLP2AED2;
 
 /**
- * This is the ClientTests class to implement all the required testrs
+ * This is the ClientTests class to implement all the required tests
  */
 public class ClientTests {
 
@@ -9,31 +9,8 @@ public class ClientTests {
 
 
         Database db = Database.getInstance();
-        /*
-        db.readNodes();
-        db.readWays();
-         */
-        System.out.println("Before");
+        db.startDatabase();
         db.printListWays();
-
-        db.deserializeDB();
-/*
-        Integer a,b;
-
-        db.readNodes();
-
-        a=db.getNodeIdbyIndex(0);
-        b=db.getNodeIdbyIndex(1);
-        db.createGraphFile();
-        In in = new In ("Data/Graph.txt");
-        EdgeWeightedDigraph EWD = new EdgeWeightedDigraph(in);
-        Map map = new Map(EWD);
-
-        db.serializeDB();
-        */
-        System.out.println("After");
-        db.printListWays();
-
 
 
     }

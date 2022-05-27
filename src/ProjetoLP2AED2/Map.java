@@ -1,11 +1,10 @@
 package ProjetoLP2AED2;
+
 import edu.princeton.cs.algs4.DijkstraSP;
 import edu.princeton.cs.algs4.DirectedEdge;
 import edu.princeton.cs.algs4.EdgeWeightedDigraph;
+import edu.princeton.cs.algs4.In;
 
-import java.io.FileOutputStream;
-import java.io.IOException;
-import java.io.ObjectOutputStream;
 import java.io.Serializable;
 
 
@@ -19,9 +18,13 @@ public class Map implements Serializable {
         this.EWD = EWD;
     }
 
-    public Map() {
+    public Map(In in) {
+        EdgeWeightedDigraph EWD = new EdgeWeightedDigraph(in);
+        this.EWD=EWD;
     }
 
+
+    //Path functions
 
     public double smallestDistanceBetweenNodes(EdgeWeightedDigraph EWD, Node a, Node b){
         DijkstraSP sp = new DijkstraSP(EWD,a.getIndex());
