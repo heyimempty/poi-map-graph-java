@@ -8,29 +8,29 @@ import java.io.Serializable;
  */
 public class Vehicle implements Serializable {
 
-  private VehicleTypes type;
-  private double weight;
+    private VehicleTypes type;
+    private double weight;
 
-  //Constructor
-  public Vehicle(VehicleTypes type, double weight) {
-    this.type = type;
-    this.weight = weight;
-  }
+    //Constructor
+    public Vehicle(VehicleTypes type, double weight) {
+        this.type = type;
+        this.weight = weight;
+    }
 
-  //Getters and Setters
-  public VehicleTypes getType() {
-    return type;
-  }
+    //Getters and Setters
+    public VehicleTypes getType() {
+        return type;
+    }
 
-  public void setType(VehicleTypes type) {
-    this.type = type;
-  }
+    public void setType(VehicleTypes type) {
+        this.type = type;
+    }
 
-  public double getWeight() {
-    return weight;
-  }
+    public double getWeight() {
+        return weight;
+    }
 
-  public void setWeight(double weight) {
-    this.weight = weight;
-  }
+    public void setWeight(double weight) {
+        this.weight = weight;
+    }
 }

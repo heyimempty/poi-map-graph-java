@@ -1,4 +1,5 @@
 package ProjetoLP2AED2;
+
 import edu.princeton.cs.algs4.Date;
 
 import java.io.Serializable;
@@ -8,72 +9,98 @@ import java.io.Serializable;
  */
 public class User implements Serializable {
 
-  private String name;
-  private Date birthdate;
-  private Logs logs;
-  private Vehicle vehicle;
-  private Integer id;
+    private String name;
+    private Date birthdate;
+    private Logs logs;
+    private Vehicle vehicle;
+    private Integer id;
 
 
-  //Constructor
-  public User(String name, Date birthdate, Logs logs, Vehicle vehicle, Integer id) {
-    this.name = name;
-    this.birthdate = birthdate;
-    this.logs = logs;
-    this.vehicle = vehicle;
-    this.id = id;
-  }
+    //Constructors
 
-  //Getters and Setters
-  public Integer getId() {
-    return id;
-  }
+    /**
+     * User constructor that uses all parameters
+     *
+     * @param name      Name
+     * @param birthdate BirthDate
+     * @param logs      logs
+     * @param vehicle   Vehicle
+     * @param id        Id
+     */
+    public User(String name, Date birthdate, Logs logs, Vehicle vehicle, Integer id) {
+        this.name = name;
+        this.birthdate = birthdate;
+        this.logs = logs;
+        this.vehicle = vehicle;
+        this.id = id;
+    }
 
-  public void setId(Integer id) {
-    this.id = id;
-  }
+    /**
+     * User constructor that uses all parameters but logs
+     *
+     * @param name      Name
+     * @param birthdate BirthDate
+     * @param vehicle   Vehicle
+     * @param id        Id
+     */
+    public User(String name, Date birthdate, Vehicle vehicle, Integer id) {
+        this.name = name;
+        this.birthdate = birthdate;
+        this.vehicle = vehicle;
+        this.id = id;
+    }
 
-  public String getName() {
-    return name;
-  }
 
-  public void setName(String name) {
-    this.name = name;
-  }
+    //Getters and Setters
+    public Integer getId() {
+        return id;
+    }
 
-  public Date getBirthdate() {
-    return birthdate;
-  }
+    public void setId(Integer id) {
+        this.id = id;
+    }
 
-  public void setBirthdate(Date birthdate) {
-    this.birthdate = birthdate;
-  }
+    public String getName() {
+        return name;
+    }
 
-  public Logs getLogs() {
-    return logs;
-  }
+    public void setName(String name) {
+        this.name = name;
+    }
 
-  public void setLogs(Logs logs) {
-    this.logs = logs;
-  }
+    public Date getBirthdate() {
+        return birthdate;
+    }
 
-  public Vehicle getVehicle() {
-    return vehicle;
-  }
+    public void setBirthdate(Date birthdate) {
+        this.birthdate = birthdate;
+    }
 
-  public void setVehicle(Vehicle vehicle) {
-    this.vehicle = vehicle;
-  }
+    public Logs getLogs() {
+        return logs;
+    }
 
-  //ToString
-  @Override
-  public String toString() {
-    return "User{" +
-            "name='" + name + '\'' +
-            ", birthdate=" + birthdate +
-            ", logs=" + logs +
-            ", vehicle=" + vehicle +
-            ", id=" + id +
-            '}';
-  }
+    public void setLogs(Logs logs) {
+        this.logs = logs;
+    }
+
+    public Vehicle getVehicle() {
+        return vehicle;
+    }
+
+    public void setVehicle(Vehicle vehicle) {
+        this.vehicle = vehicle;
+    }
+
+    //ToString
+    @Override
+    public String toString() {
+        return "User{" +
+                "name='" + name + '\'' +
+                ", birthdate=" + birthdate +
+                ", logs=" + logs +
+                ", vehicle=" + vehicle +
+                ", id=" + id +
+                '}';
+    }
 }

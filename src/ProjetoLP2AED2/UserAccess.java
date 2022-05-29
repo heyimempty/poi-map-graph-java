@@ -1,10 +1,14 @@
 package ProjetoLP2AED2;
+
 import edu.princeton.cs.algs4.Date;
 import edu.princeton.cs.algs4.LinearProbingHashST;
 import edu.princeton.cs.algs4.RedBlackBST;
 
 import java.util.ArrayList;
 
+/**
+ * This class controls User Acess to the database
+ */
 public class UserAccess {
     private Database database;
 
@@ -17,120 +21,208 @@ public class UserAccess {
 
     //Add to database
 
-    public void addPoint(Point point,User user){
-        if(user instanceof Admin) {
+    /**
+     * Method that adds a Point to the database if the calee user is admin
+     *
+     * @param point Point
+     * @param user  User
+     */
+    public void addPoint(Point point, User user) {
+        if (user instanceof Admin) {
             database.addPoint(point);
-        }else{
+        } else {
             System.out.println("User has insufficient permissions");
         }
     }
 
-    public void addTimestamp(Integer value, Date date, User user){
-        if(user instanceof Admin) {
-            database.addTimestamp(value,date);
-        }else{
+    /**
+     * Method that adds a Timestamp to the database if the calee user is admin
+     *
+     * @param value BST index
+     * @param date  Date
+     * @param user  User
+     */
+    public void addTimestamp(Integer value, Date date, User user) {
+        if (user instanceof Admin) {
+            database.addTimestamp(value, date);
+        } else {
             System.out.println("User has insufficient permissions");
         }
     }
 
-    public void addNode(Integer id, Node node,User user){
-        if(user instanceof Admin) {
-            database.addNode(id,node);
-        }else{
+    /**
+     * Method that adds a Node to the database if the calee user is admin
+     *
+     * @param id   Node Id
+     * @param node Node
+     * @param user User
+     */
+    public void addNode(Integer id, Node node, User user) {
+        if (user instanceof Admin) {
+            database.addNode(id, node);
+        } else {
             System.out.println("User has insufficient permissions");
         }
     }
 
-    public void addWay(Integer id, Way way,User user){
-        if(user instanceof Admin) {
-            database.addWay(id,way);
-        }else{
+    /**
+     * Method that adds a Way to the database if the calee user is admin
+     *
+     * @param id   Way Id
+     * @param way  Way
+     * @param user User
+     */
+    public void addWay(Integer id, Way way, User user) {
+        if (user instanceof Admin) {
+            database.addWay(id, way);
+        } else {
             System.out.println("User has insufficient permissions");
         }
     }
 
-    public void addUser(Integer id, User usertoadd,User user){
-        if(user instanceof Admin) {
-            database.addUser(id,usertoadd);
-        }else{
+    /**
+     * Method that adds a User to the database if the calee user is admin
+     *
+     * @param id        User Id
+     * @param usertoadd User to add
+     * @param user      Calee User
+     */
+    public void addUser(Integer id, User usertoadd, User user) {
+        if (user instanceof Admin) {
+            database.addUser(id, usertoadd);
+        } else {
             System.out.println("User has insufficient permissions");
         }
     }
 
-    public void addSupportedTagByNodes(Tag tag,User user){
-        if(user instanceof Admin) {
+    /**
+     * Method that adds a Tag to the database of supported tags by nodes if the calee user is admin
+     *
+     * @param tag  Tag
+     * @param user User
+     */
+    public void addSupportedTagByNodes(Tag tag, User user) {
+        if (user instanceof Admin) {
             database.addSupportedTagsByNodes(tag);
-        }else{
+        } else {
             System.out.println("User has insufficient permissions");
         }
     }
 
-    public void addSupportedTagsByWays(Tag tag,User user){
-        if(user instanceof Admin) {
+    /**
+     * Method that adds a Tag to the database of supported tags by ways if the calee user is admin
+     *
+     * @param tag  Tag
+     * @param user User
+     */
+
+    public void addSupportedTagsByWays(Tag tag, User user) {
+        if (user instanceof Admin) {
             database.addSupportedTagsByWays(tag);
-        }else{
+        } else {
             System.out.println("User has insufficient permissions");
         }
     }
 
     //Remove from database
 
-    public void removePoint(Integer id,User user){
-        if(user instanceof Admin) {
+    /**
+     * Method that removes a Point from the database if the calee user is admin
+     *
+     * @param id   Point Id
+     * @param user User
+     */
+    public void removePoint(Integer id, User user) {
+        if (user instanceof Admin) {
             database.removePoint(id);
-        }else{
+        } else {
             System.out.println("User has insufficient permissions");
         }
     }
 
-    public void removeTimestamp(Date date,User user){
-        if(user instanceof Admin) {
+    /**
+     * Method that removes a date from the database if the calee user is admin
+     *
+     * @param date Date
+     * @param user User
+     */
+    public void removeTimestamp(Date date, User user) {
+        if (user instanceof Admin) {
             database.removeTimestamp(date);
-        }else{
+        } else {
             System.out.println("User has insufficient permissions");
         }
     }
 
-    public void removeNode(Integer id,User user){
-        if(user instanceof Admin) {
+    /**
+     * Method that removes a Node from the database if the calee user is admin
+     *
+     * @param id   Node id
+     * @param user User
+     */
+    public void removeNode(Integer id, User user) {
+        if (user instanceof Admin) {
             database.removeNode(id);
-        }else{
+        } else {
             System.out.println("User has insufficient permissions");
         }
     }
 
-    public void removeWay(Integer id,User user){
-        if(user instanceof Admin) {
+    /**
+     * Method that removes a Way from the database if the calee user is admin
+     *
+     * @param id   Way id
+     * @param user User
+     */
+    public void removeWay(Integer id, User user) {
+        if (user instanceof Admin) {
             database.removeWay(id);
-        }else{
+        } else {
             System.out.println("User has insufficient permissions");
         }
     }
 
-    public void removeUser(User usertoremove,User user){
-        if(user instanceof Admin) {
+    /**
+     * Method that removes a User from the database if the calee user is admin
+     *
+     * @param usertoremove User to remove
+     * @param user         User
+     */
+    public void removeUser(User usertoremove, User user) {
+        if (user instanceof Admin) {
             database.removeUser(usertoremove);
-        }else{
+        } else {
             System.out.println("User has insufficient permissions");
         }
     }
 
-    public void removeSupportedTagsByNodes(Tag tag,User user){
-        if(user instanceof Admin) {
+    /**
+     * Method that removes a Tag from the database of supported tags by nodes if the calee user is admin
+     *
+     * @param tag  Tag
+     * @param user User
+     */
+    public void removeSupportedTagsByNodes(Tag tag, User user) {
+        if (user instanceof Admin) {
             database.removeSupportedTagsByNodes(tag);
-        }else{
+        } else {
             System.out.println("User has insufficient permissions");
         }
     }
 
-    public void removeSupportedTagsByWays(Tag tag,User user){
-        if(user instanceof Admin) {
+    /**
+     * Method that removes a Tag from the database of supported tags by ways if the calee user is admin
+     *
+     * @param tag  Tag
+     * @param user User
+     */
+    public void removeSupportedTagsByWays(Tag tag, User user) {
+        if (user instanceof Admin) {
             database.removeSupportedTagsByWays(tag);
-        }else{
+        } else {
             System.out.println("User has insufficient permissions");
         }
     }
-
 
 
     //Basic user acess
@@ -162,11 +254,6 @@ public class UserAccess {
     public LinearProbingHashST<String, ArrayList<String>> getSupportedTagsByWays() {
         return database.getSupportedTagsByWays();
     }
-
-
-
-
-
 
 
 }

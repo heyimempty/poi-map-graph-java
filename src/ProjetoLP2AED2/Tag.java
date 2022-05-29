@@ -9,6 +9,13 @@ public class Tag {
     private String value;
 
     //Constructor
+
+    /**
+     * Tag constructor
+     *
+     * @param key   Tag key
+     * @param value Tag value
+     */
     public Tag(String key, String value) {
         this.key = key;
         this.value = value;

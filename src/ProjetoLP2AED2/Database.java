@@ -13,72 +13,89 @@ public class Database implements Serializable {
     //Singleton class
     private static Database instance = new Database();
 
-
-        private final LinearProbingHashST<Integer, Point> listPoints = new LinearProbingHashST<>();
-        private final RedBlackBST<Date, Integer> listTimestamps = new RedBlackBST<>();
-        private final LinearProbingHashST<Integer, Node> listNodes = new LinearProbingHashST<>();
-        private final LinearProbingHashST<Integer, Way> listWays = new LinearProbingHashST<>();
-        private final LinearProbingHashST<Integer, User> listUsers = new LinearProbingHashST<>();
-        private final LinearProbingHashST<String, ArrayList<String>> supportedTagsByNodes = new LinearProbingHashST<>();
-        private final LinearProbingHashST<String, ArrayList<String>> supportedTagsByWays = new LinearProbingHashST<>();
-
-
-        //Constructor
-        private Database() {
-        }
+    private final LinearProbingHashST<Integer, Point> listPoints = new LinearProbingHashST<>();
+    private final RedBlackBST<Date, Integer> listTimestamps = new RedBlackBST<>();
+    private final LinearProbingHashST<Integer, Node> listNodes = new LinearProbingHashST<>();
+    private final LinearProbingHashST<Integer, Way> listWays = new LinearProbingHashST<>();
+    private final LinearProbingHashST<Integer, User> listUsers = new LinearProbingHashST<>();
+    private final LinearProbingHashST<String, ArrayList<String>> supportedTagsByNodes = new LinearProbingHashST<>();
+    private final LinearProbingHashST<String, ArrayList<String>> supportedTagsByWays = new LinearProbingHashST<>();
 
 
-        //Helpful Methods
+    //Constructor
 
-        public double getWeight(Node a, Node b) {
+    /**
+     * Database Constructor
+     */
+    private Database() {
+    }
 
-            double lon1 = Math.toRadians(a.getPoint().getX());
-            double lon2 = Math.toRadians(b.getPoint().getX());
-            double lat1 = Math.toRadians(a.getPoint().getY());
-            double lat2 = Math.toRadians(b.getPoint().getY());
-            double dlon = lon2 - lon1;
-            double dlat = lat2 - lat1;
 
-            double abc = Math.pow(Math.sin(dlat / 2), 2)
-                    + Math.cos(lat1) * Math.cos(lat2)
-                    * Math.pow(Math.sin(dlon / 2), 2);
+    //Helpful Methods
 
-            double c = 2 * Math.asin(Math.sqrt(abc));
 
-            double r = 6371;
-            return c * r * 1000;
+    /**
+     * Method to calculate the weight between two nodes
+     *
+     * @param a Node origin
+     * @param b Node destiny
+     * @return Double weight
+     */
+    public double getWeight(Node a, Node b) {
 
-        }
+        double lon1 = Math.toRadians(a.getPoint().getX());
+        double lon2 = Math.toRadians(b.getPoint().getX());
+        double lat1 = Math.toRadians(a.getPoint().getY());
+        double lat2 = Math.toRadians(b.getPoint().getY());
+        double dlon = lon2 - lon1;
+        double dlat = lat2 - lat1;
 
-        public Integer getNodeIdbyIndex(Integer index) {
-            for (Integer key : listNodes.keys()) {
-                if (listNodes.get(key).getIndex() == index) {
-                    return key;
-                }
+        double abc = Math.pow(Math.sin(dlat / 2), 2)
+                + Math.cos(lat1) * Math.cos(lat2)
+                * Math.pow(Math.sin(dlon / 2), 2);
+
+        double c = 2 * Math.asin(Math.sqrt(abc));
+
+        double r = 6371;
+        return c * r * 1000;
+
+    }
+
+    /**
+     * Method to get a Node id by its index value
+     *
+     * @param index Index
+     * @return Node id
+     */
+    public Integer getNodeIdbyIndex(Integer index) {
+        for (Integer key : listNodes.keys()) {
+            if (listNodes.get(key).getIndex() == index) {
+                return key;
             }
-            return null;
         }
+        return null;
+    }
 
-        public Integer getWayIdbyEdge(Integer v, Integer w) {
-            for (Integer key : listWays.keys()) {
-                if (listWays.get(key).getNodeOrg().getIndex() == v && listWays.get(key).getNodeDest().getIndex() == w) {
-                    return key;
-                }
+    public Integer getWayIdbyEdge(Integer v, Integer w) {
+        for (Integer key : listWays.keys()) {
+            if (listWays.get(key).getNodeOrg().getIndex() == v && listWays.get(key).getNodeDest().getIndex() == w) {
+                return key;
             }
-            return null;
         }
+        return null;
+    }
 
 
-        //Search Methods
+    //Search Methods
 
-        /**
-         * This class gets the visited points of interest by a user in a given period
-         *
-         * @param user   user
-         * @param start  start of the period
-         * @param finish end of the period
-         * @return ArrayList that contains all the points of interest
-         */
+    /**
+     * This class gets the visited points of interest by a user in a given period
+     *
+     * @param user   user
+     * @param start  start of the period
+     * @param finish end of the period
+     * @return ArrayList that contains all the points of interest
+     */
     public ArrayList<Poi> getVisitedPoiByUser(User user, Date start, Date finish) {
         ArrayList<Poi> VisitedPoiByUser = new ArrayList<>();
         for (Integer poiID : listNodes.keys()) {
@@ -246,26 +263,32 @@ public class Database implements Serializable {
     }
 
 
-    public ArrayList<Poi> getClosestTrafficLight(Point point){
+    /**
+     * Method that gets the closest five traffic lights to a point
+     *
+     * @param point The point
+     * @return List of Pois
+     */
+    public ArrayList<Poi> getClosestTrafficLight(Point point) {
         ArrayList<Poi> ClosestTrafficLight = new ArrayList<>();
-        ArrayList<Poi> Top5Poi=new ArrayList<>();
-        Tag aux = new Tag("highway","traffic_signals");
+        ArrayList<Poi> Top5Poi = new ArrayList<>();
+        Tag aux = new Tag("highway", "traffic_signals");
         Poi max;
         float distance;
-        for (Integer node : listNodes.keys()){
-            if(listNodes.get(node) instanceof Poi){
-                if((listNodes.get(node)).getTags().contains(aux.getKey())){
-                    Top5Poi.add((Poi)listNodes.get(node));
+        for (Integer node : listNodes.keys()) {
+            if (listNodes.get(node) instanceof Poi) {
+                if ((listNodes.get(node)).getTags().contains(aux.getKey())) {
+                    Top5Poi.add((Poi) listNodes.get(node));
                 }
             }
         }
         for (int i = 0; i < 5; i++) {
             max = null;
-            distance=0;
+            distance = 0;
             for (Poi poi : Top5Poi) {
                 if (poi.getPoint().dist(point) < distance) {
                     max = poi;
-                    distance=poi.getPoint().dist(point);
+                    distance = poi.getPoint().dist(point);
                 }
             }
             ClosestTrafficLight.add(max);
@@ -273,7 +296,6 @@ public class Database implements Serializable {
         }
         return Top5Poi;
     }
-
 
 
     //Add to database
@@ -502,13 +524,19 @@ public class Database implements Serializable {
 
     //Initialize Database
 
-    public void startDatabase(){
+    /**
+     * Method that initializes the database and Graphs
+     */
+    public void startDatabase() {
         readNodes();
         readWays();
         createGraphFile();
         createEdgeWeightedDigraphFile();
     }
 
+    /**
+     * Method that reads in the nodes
+     */
     public void readNodes() {
         In infile = new In("Data/inputNodes.txt");
         String line;
@@ -526,11 +554,20 @@ public class Database implements Serializable {
                     addSupportedTagsByNodes(tag);
                 }
             }
-            addNode(node.getId(), node);
+            POITypes aux = node.verifyPoi();
+            if (aux == null) {
+                addNode(node.getId(), node);
+            } else {
+                node = new Poi(node.getPoint(), node.getId(), aux);
+                addNode(node.getId(), node);
+            }
         }
         infile.close();
     }
 
+    /**
+     * Method that reads Ways from text file
+     */
     public void readWays() {
         In infile = new In("Data/inputWays.txt");
         String line;
@@ -553,15 +590,57 @@ public class Database implements Serializable {
         infile.close();
     }
 
-    public void saveNodes(){
+    /**
+     * Method that reads Users from text file
+     */
+    public void readUsers() {
+        In infile = new In("Data/inputUsers.txt");
+        String line;
+        while ((line = infile.readLine()) != null) {
+            String data[] = line.split(",");
+            String auxDate[] = data[1].split("/");
+            String auxVehicle[] = data[2].split("/");
+            String name = data[0];
+            Date date = new Date(Integer.parseInt(auxDate[0]), Integer.parseInt(auxDate[1]), Integer.parseInt(auxDate[2]));
+            VehicleTypes VT = VehicleTypes.valueOf(auxVehicle[0]);
+            Double weight = Double.parseDouble(auxVehicle[1]);
+            Vehicle vehicle = new Vehicle(VT, weight);
+            Integer id = Integer.parseInt(data[3]);
+            User user = new User(name, date, vehicle, id);
+            listUsers.put(user.getId(), user);
+        }
+        infile.close();
+    }
+
+
+    /**
+     * Method that saves Users to text file
+     */
+    public void saveUsers() {
+        Out outfile = new Out("Data/outputUsers.txt");
+        for (Integer key : listUsers.keys()) {
+            outfile.println(listUsers.get(key).getName() + "," + listUsers.get(key).getBirthdate().toString() + ","
+                    + listUsers.get(key).getVehicle().getType() + "/" + listUsers.get(key).getVehicle().getWeight() + "," +
+                    listUsers.get(key).getId());
+        }
+        outfile.close();
+    }
+
+    /**
+     * Method that saves Nodes to text file
+     */
+    public void saveNodes() {
         Out outfile = new Out("Data/outputNodes.txt");
-        for(Integer key : listNodes.keys()) {
-            outfile.print(listNodes.get(key).getId() + "," + listNodes.get(key).getPoint().getX() + "," + listNodes.get(key).getPoint().getY() + ",");
+        for (Integer key : listNodes.keys()) {
+            outfile.println(listNodes.get(key).getId() + "," + listNodes.get(key).getPoint().getX() + "," + listNodes.get(key).getPoint().getY() + ",");
 
         }
         outfile.close();
     }
 
+    /**
+     * Method that creates a EWD file type from the list of nodes and ways
+     */
     public void createEdgeWeightedDigraphFile() {
         Out outfile = new Out("<path-to-repo>\\ProjetoLP2AED2\\src\\Data\\EdgeWeightedDigraph.txt");
 
@@ -574,6 +653,9 @@ public class Database implements Serializable {
 
     }
 
+    /**
+     * Method that creates a Graph file type from the list of nodes and ways
+     */
     public void createGraphFile() {
         Out outfile = new Out("<path-to-repo>\\ProjetoLP2AED2\\src\\Data\\Graph.txt");
 
@@ -588,10 +670,18 @@ public class Database implements Serializable {
 
     //Save Database
 
-    public static Database getInstance(){
+    /**
+     * Get Database singleton instance
+     *
+     * @return Database Instance
+     */
+    public static Database getInstance() {
         return instance;
     }
 
+    /**
+     * Method to write database object in bin file
+     */
     public void serializeDB() {
         Database database = Database.getInstance();
         try {
@@ -611,10 +701,18 @@ public class Database implements Serializable {
 
     }
 
+    /**
+     * Auxiliar singleton method
+     *
+     * @return Database Instance
+     */
     protected Object readResolve() {
         return getInstance();
     }
 
+    /**
+     * Method to read database object in bin file
+     */
     public void deserializeDB() {
         try {
             // Reading the object from a file

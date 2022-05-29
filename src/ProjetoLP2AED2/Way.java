@@ -30,8 +30,10 @@ public class Way extends DirectedEdge implements Serializable {
     }
 
     //Add
+
     /**
      * This method adds a tag to the way
+     *
      * @param tag tag
      */
     public void addTag(Tag tag) {
@@ -43,6 +45,7 @@ public class Way extends DirectedEdge implements Serializable {
 
     /**
      * This method adds a user visit to the way
+     *
      * @param date date
      * @param user user that visits
      */
@@ -52,8 +55,10 @@ public class Way extends DirectedEdge implements Serializable {
 
 
     //Remove
+
     /**
      * This method removes a tag from the way
+     *
      * @param tag tag
      */
     public void removeTag(Tag tag) {
@@ -65,6 +70,7 @@ public class Way extends DirectedEdge implements Serializable {
 
     /**
      * This method removes a user visit from the way
+     *
      * @param user user that visited
      */
     public void removeVisit(User user) {
@@ -97,7 +103,6 @@ public class Way extends DirectedEdge implements Serializable {
         this.nodeDest = nodeDest;
     }
 
-
     public ST<String, ArrayList<String>> getTags() {
         return tags;
     }
@@ -119,17 +124,17 @@ public class Way extends DirectedEdge implements Serializable {
                 '}';
     }
 
-    public String toStringTags(){
+    public String toStringTags() {
         StringBuilder output = new StringBuilder();
         Iterator<String> iter;
-        for(String key : tags.keys()){
+        for (String key : tags.keys()) {
             iter = tags.get(key).iterator();
             output.append(key + "=");
-            while(iter.hasNext()){
-                output.append(iter.next()+ ",");
+            while (iter.hasNext()) {
+                output.append(iter.next() + ",");
             }
         }
-        output.deleteCharAt(output.length()-1);
+        output.deleteCharAt(output.length() - 1);
         return output.toString();
     }
 }
